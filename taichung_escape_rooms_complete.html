@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>台中密室逃脫全主題攻略 & 線上投票｜東勢出發</title>
+  <title>台中密室逃脫 × 真人NPC沉浸劇場全攻略｜東勢出發</title>
   <style>
     :root {
       --bg: #f3f5f9;
@@ -16,8 +16,9 @@
       --primary-hover: #1d4ed8;
       --accent: #10b981;
       --accent-hover: #059669;
+      --npc: #8b5cf6;
       --danger: #ef4444;
-      --glass: rgba(255, 255, 255, 0.84);
+      --glass: rgba(255, 255, 255, 0.86);
       --shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
       --radius: 18px;
     }
@@ -33,8 +34,9 @@
       --primary-hover: #60a5fa;
       --accent: #10b981;
       --accent-hover: #34d399;
+      --npc: #a78bfa;
       --danger: #f87171;
-      --glass: rgba(19, 26, 42, 0.84);
+      --glass: rgba(19, 26, 42, 0.86);
       --shadow: 0 12px 28px rgba(0, 0, 0, 0.35);
     }
 
@@ -48,7 +50,7 @@
       padding-bottom: 64px;
     }
 
-    .container { max-width: 1120px; margin: 0 auto; padding: 16px 14px; }
+    .container { max-width: 1140px; margin: 0 auto; padding: 16px 14px; }
 
     /* Top Bar */
     .topbar {
@@ -65,30 +67,23 @@
       gap: 10px;
     }
     .brand-icon {
-      width: 42px; height: 42px;
+      width: 44px; height: 44px;
       border-radius: 12px;
-      background: linear-gradient(135deg, #2563eb, #7c3aed);
+      background: linear-gradient(135deg, #2563eb, #8b5cf6);
       display: grid; place-items: center;
-      font-size: 1.3rem;
+      font-size: 1.35rem;
       box-shadow: 0 6px 16px rgba(37, 99, 235, 0.3);
     }
-    .brand h1 { font-size: 1.25rem; line-height: 1.2; }
+    .brand h1 { font-size: 1.25rem; line-height: 1.25; }
     .brand p { font-size: 0.82rem; color: var(--muted); }
 
-    .top-actions {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-
-    /* Theme Toggle Switch */
     .theme-switch {
       display: inline-flex;
       align-items: center;
       gap: 8px;
       background: var(--surface);
       border: 1px solid var(--border);
-      padding: 6px 12px;
+      padding: 7px 14px;
       border-radius: 999px;
       cursor: pointer;
       font-size: 0.85rem;
@@ -179,22 +174,85 @@
       gap: 6px;
     }
 
-    /* Sticky Filter Panel */
+    /* Sticky Filter Panel (Compact & Collapsible) */
     .filter-panel {
       position: sticky;
-      top: 10px;
+      top: 8px;
       z-index: 30;
       background: var(--glass);
       backdrop-filter: blur(14px);
       -webkit-backdrop-filter: blur(14px);
       border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 14px;
-      margin-bottom: 22px;
+      border-radius: 14px;
+      padding: 8px 10px;
+      margin-bottom: 18px;
       box-shadow: var(--shadow);
       display: grid;
-      gap: 12px;
+      gap: 8px;
     }
+    .filter-top-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .filter-top-row .district-tabs {
+      flex: 1;
+      min-width: 0;
+    }
+    .filter-toggle-btn {
+      flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 6px 11px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.15s ease;
+    }
+    .filter-toggle-btn:hover,
+    .filter-toggle-btn.open,
+    .filter-toggle-btn.has-active {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+    .filter-badge {
+      background: var(--primary);
+      color: #fff;
+      font-size: 0.7rem;
+      padding: 1px 6px;
+      border-radius: 999px;
+      display: none;
+    }
+    .filter-badge.show { display: inline-block; }
+    .filter-drawer {
+      display: none;
+      padding-top: 8px;
+      border-top: 1px solid var(--border);
+    }
+    .filter-drawer.open {
+      display: block;
+    }
+    .filter-drawer-footer {
+      display: flex;
+      justify-content: flex-end;
+      margin-top: 8px;
+    }
+    .reset-btn {
+      background: transparent;
+      border: none;
+      color: var(--muted);
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+      padding: 4px 8px;
+    }
+    .reset-btn:hover { color: var(--danger); }
     .district-tabs {
       display: flex;
       gap: 8px;
@@ -220,10 +278,18 @@
       color: #fff;
       border-color: var(--primary);
     }
+    .tab-btn.npc-quick {
+      border-color: var(--npc);
+      color: var(--npc);
+    }
+    .tab-btn.npc-quick.active {
+      background: var(--npc);
+      color: #fff;
+    }
 
     .filter-controls {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
       gap: 10px;
     }
     .control-group {
@@ -232,7 +298,7 @@
       gap: 4px;
     }
     .control-group label {
-      font-size: 0.75rem;
+      font-size: 0.74rem;
       font-weight: 600;
       color: var(--muted);
     }
@@ -243,7 +309,7 @@
       border: 1px solid var(--border);
       border-radius: 10px;
       padding: 8px 10px;
-      font-size: 0.86rem;
+      font-size: 0.85rem;
       outline: none;
     }
     select:focus, input[type="search"]:focus { border-color: var(--primary); }
@@ -264,6 +330,7 @@
       display: flex;
       align-items: center;
       gap: 8px;
+      flex-wrap: wrap;
     }
     .district-count {
       font-size: 0.8rem;
@@ -272,6 +339,7 @@
       border: 1px solid var(--border);
       padding: 2px 10px;
       border-radius: 999px;
+      white-space: nowrap;
     }
 
     /* Cards Grid */
@@ -297,7 +365,7 @@
     }
 
     .card-banner {
-      height: 126px;
+      height: 128px;
       padding: 14px;
       display: flex;
       flex-direction: column;
@@ -309,17 +377,21 @@
       display: flex;
       justify-content: space-between;
       align-items: flex-start;
-      gap: 8px;
+      gap: 6px;
     }
     .pill-glass {
-      background: rgba(0, 0, 0, 0.45);
+      background: rgba(0, 0, 0, 0.48);
       backdrop-filter: blur(6px);
-      border: 1px solid rgba(255, 255, 255, 0.2);
+      border: 1px solid rgba(255, 255, 255, 0.22);
       padding: 3px 9px;
       border-radius: 999px;
-      font-size: 0.74rem;
+      font-size: 0.72rem;
       font-weight: 600;
       color: #fff;
+    }
+    .pill-npc {
+      background: rgba(139, 92, 246, 0.85);
+      border-color: rgba(255, 255, 255, 0.35);
     }
     .banner-bottom {
       display: flex;
@@ -333,13 +405,13 @@
       filter: drop-shadow(0 4px 8px rgba(0,0,0,0.4));
     }
     .banner-title {
-      font-size: 1.2rem;
+      font-size: 1.18rem;
       font-weight: 800;
       text-shadow: 0 2px 8px rgba(0,0,0,0.5);
     }
     .banner-studio {
-      font-size: 0.76rem;
-      opacity: 0.88;
+      font-size: 0.75rem;
+      opacity: 0.9;
     }
 
     .card-body {
@@ -361,7 +433,7 @@
       color: var(--accent);
     }
     .rating-tag {
-      font-size: 0.8rem;
+      font-size: 0.79rem;
       color: var(--muted);
       font-weight: 600;
     }
@@ -371,7 +443,7 @@
       gap: 6px;
     }
     .chip {
-      font-size: 0.74rem;
+      font-size: 0.73rem;
       font-weight: 600;
       padding: 3px 8px;
       border-radius: 8px;
@@ -382,9 +454,10 @@
     .chip.easy { color: #10b981; border-color: rgba(16,185,129,0.35); }
     .chip.medium { color: #f59e0b; border-color: rgba(245,158,11,0.35); }
     .chip.horror { color: #ef4444; border-color: rgba(239,68,68,0.35); }
+    .chip.npc { color: var(--npc); border-color: rgba(139,92,246,0.4); }
 
     .card-meta {
-      font-size: 0.8rem;
+      font-size: 0.79rem;
       color: var(--muted);
       display: flex;
       justify-content: space-between;
@@ -583,18 +656,16 @@
     <!-- Top Header -->
     <header class="topbar">
       <div class="brand">
-        <div class="brand-icon">🔐</div>
+        <div class="brand-icon">🎭</div>
         <div>
-          <h1>台中密室逃脫全主題攻略</h1>
-          <p>整合 逃脫吧 / Loop 迴圈 / 謎先生 × 勃根地｜東勢麥當勞出發</p>
+          <h1>台中密室逃脫 × 真人NPC沉浸劇場</h1>
+          <p>收錄 42 款熱門主題（含 25 款真人 NPC / 沉浸互動）｜東勢麥當勞出發</p>
         </div>
       </div>
-      <div class="top-actions">
-        <button class="theme-switch" id="themeToggle" type="button">
-          <span id="themeIcon">☀️</span>
-          <span id="themeText">切換明亮主題</span>
-        </button>
-      </div>
+      <button class="theme-switch" id="themeToggle" type="button">
+        <span id="themeIcon">☀️</span>
+        <span id="themeText">切換明亮主題</span>
+      </button>
     </header>
 
     <!-- Live Voting Leaderboard -->
@@ -612,8 +683,23 @@
 
     <!-- Sticky Filter Panel -->
     <section class="filter-panel">
-      <div class="district-tabs" id="districtTabs"></div>
-      <div class="filter-controls">
+      <div class="filter-top-row">
+        <div class="district-tabs" id="districtTabs"></div>
+        <button class="filter-toggle-btn" id="filterToggleBtn" type="button" onclick="toggleFilterDrawer()">
+          <span>⚙️ 篩選</span>
+          <span class="filter-badge" id="filterBadge">0</span>
+        </button>
+      </div>
+      <div class="filter-drawer" id="filterDrawer">
+        <div class="filter-controls">
+        <div class="control-group">
+          <label for="npcFilter">真人 NPC 篩選</label>
+          <select id="npcFilter">
+            <option value="all">全部主題</option>
+            <option value="npc">🎭 僅顯示真人 NPC / 沉浸互動</option>
+            <option value="noNpc">🧩 純解謎機關（無 NPC）</option>
+          </select>
+        </div>
         <div class="control-group">
           <label for="priceFilter">價格篩選</label>
           <select id="priceFilter">
@@ -650,8 +736,12 @@
         </div>
         <div class="control-group">
           <label for="searchInput">關鍵字搜尋</label>
-          <input type="search" id="searchInput" placeholder="搜尋主題或工作室..." />
+          <input type="search" id="searchInput" placeholder="搜尋主題、NPC、工作室..." />
         </div>
+      </div>
+      <div class="filter-drawer-footer">
+        <button class="reset-btn" type="button" onclick="resetFilters()">↺ 重設所有篩選</button>
+      </div>
       </div>
     </section>
 
@@ -667,8 +757,8 @@
         <div id="modalTopPills" style="display:flex;gap:8px;flex-wrap:wrap;padding-right:40px;"></div>
         <div style="display:flex;align-items:flex-end;justify-content:space-between;gap:12px;">
           <div>
-            <h2 id="modalTitle" style="font-size:1.5rem;font-weight:800;text-shadow:0 2px 10px rgba(0,0,0,0.5);"></h2>
-            <div id="modalStudio" style="font-size:0.88rem;opacity:0.9;"></div>
+            <h2 id="modalTitle" style="font-size:1.45rem;font-weight:800;text-shadow:0 2px 10px rgba(0,0,0,0.5);"></h2>
+            <div id="modalStudio" style="font-size:0.86rem;opacity:0.9;"></div>
           </div>
           <div id="modalIcon" style="font-size:3rem;line-height:1;"></div>
         </div>
@@ -691,18 +781,17 @@
 
   <script>
     // =========================================================================
-    // [選用] 跨裝置即時同步投票設定（部署到 GitHub Pages 時可填入 Firebase URL）
+    // [選用] 跨裝置即時同步投票設定（部署到 GitHub Pages 時填入 Firebase URL）
     // 範例: const FIREBASE_DB_URL = "https://your-project-default-rtdb.asia-southeast1.firebasedatabase.app";
-    // 留空則自動使用本機防灌水投票模式（無需任何後端即可運作）
     // =========================================================================
     const FIREBASE_DB_URL = "https://mingtw0729-default-rtdb.asia-southeast1.firebasedatabase.app";
 
-    const GAMES = [{"id": "gui_bu_yu", "name": "鬼不語", "studio": "山裏工作室", "source": "逃脫吧", "district": "太平區", "difficulty": "medium", "difficultyLabel": "中度玩家", "style": "horror", "styleLabel": "恐怖驚悚", "priceNum": 1350, "priceText": "$1,350 起/人", "players": "3–6 人", "duration": "依場館公告", "rating": "4.9 ★ (369)", "distanceKm": 29.2, "driveMin": 36, "routeNote": "經國道4號", "address": "台中市太平區中山路四段135號 2樓", "summary": "台中高口碑恐怖驚悚大作，以極度壓迫的氛圍與緊張刺激的互動橋段著稱，適合追求高強度恐怖體驗與扎實謎題的中度玩家。", "tags": ["恐怖驚悚", "緊張刺激", "高評價"], "themeUrl": "https://escape.bar/game/26864", "bookingUrl": "https://escape.bar/game/26864", "mapUrl": "https://www.google.com/maps/dir/%E5%8F%B0%E7%81%A3%E8%87%BA%E4%B8%AD%E5%B8%82%E6%9D%B1%E5%8B%A2%E5%8D%80%E5%8C%97%E8%88%88%E9%87%8C%E6%9D%B1%E9%97%9C%E8%B7%AF%E4%B8%83%E6%AE%B5508%E8%99%9F,+1%E6%A8%93,+%E9%BA%A5%E7%95%B6%E5%8B%9E-%E6%9D%B1%E5%8B%A2%E4%B8%AD%E6%AD%A3%E9%A4%90%E5%BB%B3%EF%BC%8D%E8%A8%AD%E6%9C%89%E5%BE%97%E4%BE%86%E9%80%9F/%E5%8F%B0%E7%81%A3%E8%87%BA%E4%B8%AD%E5%B8%82%E5%A4%AA%E5%B9%B3%E5%8D%80%E6%96%B0%E7%A6%8F%E9%87%8C%E4%B8%AD%E5%B1%B1%E8%B7%AF%E5%9B%9B%E6%AE%B5135%E8%99%9F,+2%E6%A8%93,+%E5%B1%B1%E8%A3%8F%E5%B7%A5%E4%BD%9C%E5%AE%A4/data=!4m14!4m13!1m5!1m1!19sChIJS3WaSWAcaTQRHr3itoeC9HE!2m2!1d120.82445799999999!2d24.2580167!1m5!1m1!19sChIJn2TjbE49aTQR8Op6b8DGBwk!2m2!1d120.7032342!2d24.1480121!3e0?entry=gemini&utm_source=gemini&utm_campaign=gem-default", "visual": {"icon": "🕯️", "bg": "linear-gradient(135deg, #2d0a0a 0%, #7f1d1d 55%, #111827 100%)", "accent": "#f87171"}}, {"id": "monlia", "name": "蒙利亞修道院", "studio": "爆謎花密室逃脫工作室", "source": "逃脫吧", "district": "北區", "difficulty": "easy", "difficultyLabel": "新手入門", "style": "horror", "styleLabel": "恐怖驚悚", "priceNum": 666, "priceText": "$666 起/人", "players": "4–8 人", "duration": "約 90 分鐘", "rating": "4.8 ★ (923)", "distanceKm": 29.6, "driveMin": 37, "routeNote": "經國道4號", "address": "台中市北區梅亭東街20號 B1", "summary": "西洋修道院背景的新手友善微恐密室，場景還原度極高，結合懸疑氣氛與流暢謎題，是北區極受歡迎的高評價入門首選。", "tags": ["新手入門", "場景逼真", "西洋修道院"], "themeUrl": "https://escape.bar/game/22728", "bookingUrl": "https://escape.bar/firm/22716", "mapUrl": "https://www.google.com/maps/dir/%E5%8F%B0%E7%81%A3%E8%87%BA%E4%B8%AD%E5%B8%82%E6%9D%B1%E5%8B%A2%E5%8D%80%E5%8C%97%E8%88%88%E9%87%8C%E6%9D%B1%E9%97%9C%E8%B7%AF%E4%B8%83%E6%AE%B5508%E8%99%9F,+1%E6%A8%93,+%E9%BA%A5%E7%95%B6%E5%8B%9E-%E6%9D%B1%E5%8B%A2%E4%B8%AD%E6%AD%A3%E9%A4%90%E5%BB%B3%EF%BC%8D%E8%A8%AD%E6%9C%89%E5%BE%97%E4%BE%86%E9%80%9F/%E5%8F%B0%E7%81%A3%E8%87%BA%E4%B8%AD%E5%B8%82%E5%8C%97%E5%8D%80%E9%8C%A6%E7%A5%A5%E9%87%8C%E6%A2%85%E4%BA%AD%E6%9D%B1%E8%A1%9720%E8%99%9F,+B1,+%E7%88%86%E8%AC%8E%E8%8A%B1%E5%AF%86%E5%AE%A4%E9%80%83%E8%84%AB%E5%B7%A5%E4%BD%9C%E5%AE%A4(%E9%A0%90%E7%B4%84%E5%88%B6%EF%BC%89/data=!4m14!4m13!1m5!1m1!19sChIJS3WaSWAcaTQRHr3itoeC9HE!2m2!1d120.82445799999999!2d24.2580167!1m5!1m1!19sChIJj3YLuxk9aTQRypoDfAv-Kt4!2m2!1d120.6936661!2d24.159810699999998!3e0?entry=gemini&utm_source=gemini&utm_campaign=gem-default", "visual": {"icon": "⛪", "bg": "linear-gradient(135deg, #1e1b4b 0%, #4c1d95 55%, #111827 100%)", "accent": "#c4b5fd"}}, {"id": "no_daughter", "name": "不存在的女兒", "studio": "Loop 迴圈（健行館）", "source": "Loop 迴圈", "district": "北區", "difficulty": "easy", "difficultyLabel": "新手入門", "style": "mild", "styleLabel": "劇情機關", "priceNum": 550, "priceText": "約 $550 起/人", "players": "2–6 人", "duration": "60 分鐘", "rating": "5.0 ★ (新作)", "distanceKm": 29.7, "driveMin": 40, "routeNote": "經國道4號", "address": "台中市北區健行路6號 B1", "summary": "Loop 迴圈健行館主打機關與劇情的全新力作，謎題節奏平易近人，適合新手體驗豐富機關與層層反轉的故事線。", "tags": ["新手入門", "機關重重", "劇情厲害"], "themeUrl": "https://loopescape.com/rooms", "bookingUrl": "https://loopescape.com/booking", "mapUrl": "https://www.google.com/maps/dir/%E5%8F%B0%E7%81%A3%E8%87%BA%E4%B8%AD%E5%B8%82%E6%9D%B1%E5%8B%A2%E5%8D%80%E5%8C%97%E8%88%88%E9%87%8C%E6%9D%B1%E9%97%9C%E8%B7%AF%E4%B8%83%E6%AE%B5508%E8%99%9F,+1%E6%A8%93,+%E9%BA%A5%E7%95%B6%E5%8B%9E-%E6%9D%B1%E5%8B%A2%E4%B8%AD%E6%AD%A3%E9%A4%90%E5%BB%B3%EF%BC%8D%E8%A8%AD%E6%9C%89%E5%BE%97%E4%BE%86%E9%80%9F/%E5%8F%B0%E7%81%A3%E8%87%BA%E4%B8%AD%E5%B8%82%E5%8C%97%E5%8D%80%E9%87%91%E9%BE%8D%E9%87%8C%E5%81%A5%E8%A1%8C%E8%B7%AF6%E8%99%9F,+B1,+LOOP%E8%BF%B4%E5%9C%88%E5%AF%86%E5%AE%A4%E9%80%83%E8%84%AB+%E5%81%A5%E8%A1%8C%E9%A4%A8/data=!4m14!4m13!1m5!1m1!19sChIJS3WaSWAcaTQRHr3itoeC9HE!2m2!1d120.82445799999999!2d24.2580167!1m5!1m1!19sChIJTTdKpe89aTQRoYTjJiS9LTo!2m2!1d120.6907837!2d24.1590742!3e0?entry=gemini&utm_source=gemini&utm_campaign=gem-default", "visual": {"icon": "🗝️", "bg": "linear-gradient(135deg, #1e293b 0%, #3b0764 60%, #0f172a 100%)", "accent": "#d8b4fe"}}, {"id": "geppetto", "name": "杰佩多先生", "studio": "Loop 迴圈（健行館）", "source": "Loop 迴圈", "district": "北區", "difficulty": "easy", "difficultyLabel": "新手入門", "style": "mild", "styleLabel": "奇幻懸疑", "priceNum": 550, "priceText": "約 $550 起/人", "players": "3–6 人", "duration": "60 分鐘", "rating": "新作上市", "distanceKm": 29.7, "driveMin": 40, "routeNote": "經國道4號", "address": "台中市北區健行路6號 B1", "summary": "以老木匠與人偶傳說為靈感的健行館新主題，結合奇幻工坊場景與懸疑解謎，推薦給想嘗鮮的玩家。", "tags": ["健行館新作", "奇幻懸疑", "3-6人"], "themeUrl": "https://loopescape.com/rooms", "bookingUrl": "https://loopescape.com/booking", "mapUrl": "https://www.google.com/maps/dir/%E5%8F%B0%E7%81%A3%E8%87%BA%E4%B8%AD%E5%B8%82%E6%9D%B1%E5%8B%A2%E5%8D%80%E5%8C%97%E8%88%88%E9%87%8C%E6%9D%B1%E9%97%9C%E8%B7%AF%E4%B8%83%E6%AE%B5508%E8%99%9F,+1%E6%A8%93,+%E9%BA%A5%E7%95%B6%E5%8B%9E-%E6%9D%B1%E5%8B%A2%E4%B8%AD%E6%AD%A3%E9%A4%90%E5%BB%B3%EF%BC%8D%E8%A8%AD%E6%9C%89%E5%BE%97%E4%BE%86%E9%80%9F/%E5%8F%B0%E7%81%A3%E8%87%BA%E4%B8%AD%E5%B8%82%E5%8C%97%E5%8D%80%E9%87%91%E9%BE%8D%E9%87%8C%E5%81%A5%E8%A1%8C%E8%B7%AF6%E8%99%9F,+B1,+LOOP%E8%BF%B4%E5%9C%88%E5%AF%86%E5%AE%A4%E9%80%83%E8%84%AB+%E5%81%A5%E8%A1%8C%E9%A4%A8/data=!4m14!4m13!1m5!1m1!19sChIJS3WaSWAcaTQRHr3itoeC9HE!2m2!1d120.82445799999999!2d24.2580167!1m5!1m1!19sChIJTTdKpe89aTQRoYTjJiS9LTo!2m2!1d120.6907837!2d24.1590742!3e0?entry=gemini&utm_source=gemini&utm_campaign=gem-default", "visual": {"icon": "🎭", "bg": "linear-gradient(135deg, #422006 0%, #78350f 55%, #1c1917 100%)", "accent": "#fcd34d"}}, {"id": "ai_escape", "name": "這是AI做的密室", "studio": "Loop 迴圈（健行館）", "source": "Loop 迴圈", "district": "北區", "difficulty": "easy", "difficultyLabel": "新手入門", "style": "fun", "styleLabel": "創意趣味", "priceNum": 550, "priceText": "約 $550 起/人", "players": "2–6 人", "duration": "60 分鐘", "rating": "新作上市", "distanceKm": 29.7, "driveMin": 40, "routeNote": "經國道4號", "address": "台中市北區健行路6號 B1", "summary": "話題性十足的創意實驗密室，跳脫傳統框架，帶來充滿意外與趣味性的解謎體驗。", "tags": ["創意主題", "不恐怖", "2人可玩"], "themeUrl": "https://escape.bar/game/19859", "bookingUrl": "https://loopescape.com/booking", "mapUrl": "https://www.google.com/maps/dir/%E5%8F%B0%E7%81%A3%E8%87%BA%E4%B8%AD%E5%B8%82%E6%9D%B1%E5%8B%A2%E5%8D%80%E5%8C%97%E8%88%88%E9%87%8C%E6%9D%B1%E9%97%9C%E8%B7%AF%E4%B8%83%E6%AE%B5508%E8%99%9F,+1%E6%A8%93,+%E9%BA%A5%E7%95%B6%E5%8B%9E-%E6%9D%B1%E5%8B%A2%E4%B8%AD%E6%AD%A3%E9%A4%90%E5%BB%B3%EF%BC%8D%E8%A8%AD%E6%9C%89%E5%BE%97%E4%BE%86%E9%80%9F/%E5%8F%B0%E7%81%A3%E8%87%BA%E4%B8%AD%E5%B8%82%E5%8C%97%E5%8D%80%E9%87%91%E9%BE%8D%E9%87%8C%E5%81%A5%E8%A1%8C%E8%B7%AF6%E8%99%9F,+B1,+LOOP%E8%BF%B4%E5%9C%88%E5%AF%86%E5%AE%A4%E9%80%83%E8%84%AB+%E5%81%A5%E8%A1%8C%E9%A4%A8/data=!4m14!4m13!1m5!1m1!19sChIJS3WaSWAcaTQRHr3itoeC9HE!2m2!1d120.82445799999999!2d24.2580167!1m5!1m1!19sChIJTTdKpe89aTQRoYTjJiS9LTo!2m2!1d120.6907837!2d24.1590742!3e0?entry=gemini&utm_source=gemini&utm_campaign=gem-default", "visual": {"icon": "🤖", "bg": "linear-gradient(135deg, #064e3b 0%, #0e7490 55%, #0f172a 100%)", "accent": "#67e8f9"}}, {"id": "dreamland", "name": "DREAMLAND 惡夢之地", "studio": "Loop 迴圈（恐怖館）", "source": "Loop 迴圈", "district": "北區", "difficulty": "medium", "difficultyLabel": "中度玩家", "style": "horror", "styleLabel": "大型恐怖", "priceNum": 1350, "priceText": "$1,350 起/人", "players": "4–10 人", "duration": "約 100 分鐘", "rating": "4.6 ★ (760)", "distanceKm": 30.1, "driveMin": 37, "routeNote": "經國道1號", "address": "台中市北區文心路四段182號 B1之1", "summary": "以廢棄遊樂園為題的旗艦級大型恐怖密室，超大實景空間結合強烈聲光與驚嚇橋段，適合人數較多且膽量充足的隊伍。", "tags": ["廢棄遊樂園", "大型場景", "重度恐怖"], "themeUrl": "https://loopescape.com/rooms", "bookingUrl": "https://loopescape.com/booking", "mapUrl": "https://www.google.com/maps/dir/%E5%8F%B0%E7%81%A3%E8%87%BA%E4%B8%AD%E5%B8%82%E6%9D%B1%E5%8B%A2%E5%8D%80%E5%8C%97%E8%88%88%E9%87%8C%E6%9D%B1%E9%97%9C%E8%B7%AF%E4%B8%83%E6%AE%B5508%E8%99%9F,+1%E6%A8%93,+%E9%BA%A5%E7%95%B6%E5%8B%9E-%E6%9D%B1%E5%8B%A2%E4%B8%AD%E6%AD%A3%E9%A4%90%E5%BB%B3%EF%BC%8D%E8%A8%AD%E6%9C%89%E5%BE%97%E4%BE%86%E9%80%9F/%E5%8F%B0%E7%81%A3%E8%87%BA%E4%B8%AD%E5%B8%82%E5%8C%97%E5%8D%80%E8%B3%B4%E6%97%BA%E9%87%8C%E6%96%87%E5%BF%83%E8%B7%AF%E5%9B%9B%E6%AE%B5182%E8%99%9F,+B1%E4%B9%8B1,+loop%E8%BF%B4%E5%9C%88%E5%AF%86%E5%AE%A4%E9%80%83%E8%84%AB+%E6%81%90%E6%80%96%E9%A4%A8(%E9%99%BD%E4%BF%A1%E9%8A%80%E8%A1%8C%E9%9A%94%E5%A3%81)/data=!4m14!4m13!1m5!1m1!19sChIJS3WaSWAcaTQRHr3itoeC9HE!2m2!1d120.82445799999999!2d24.2580167!1m5!1m1!19sChIJgePVducXaTQRJeuzxy_tJis!2m2!1d120.67433849999999!2d24.173682499999998!3e0?entry=gemini&utm_source=gemini&utm_campaign=gem-default", "visual": {"icon": "🎡", "bg": "linear-gradient(135deg, #450a0a 0%, #991b1b 50%, #18181b 100%)", "accent": "#fca5a5"}}, {"id": "mei_wang_miao", "name": "魅妄廟", "studio": "Loop 迴圈（恐怖館）", "source": "Loop 迴圈", "district": "北區", "difficulty": "easy", "difficultyLabel": "新手入門", "style": "horror", "styleLabel": "民俗恐怖", "priceNum": 1550, "priceText": "$1,550 起/人", "players": "6–10 人", "duration": "約 100 分鐘", "rating": "4.8 ★ (668)", "distanceKm": 30.1, "driveMin": 37, "routeNote": "經國道1號", "address": "台中市北區文心路四段182號 B1之1", "summary": "Loop 迴圈頂級台灣民俗大製作，逼真的古廟實景與重重機關令人驚艷，謎題對新手友善，適合 6 人以上揪團朝聖。", "tags": ["新手入門", "台灣民俗", "超大場景機關"], "themeUrl": "https://loopescape.com/rooms", "bookingUrl": "https://loopescape.com/booking", "mapUrl": "https://www.google.com/maps/dir/%E5%8F%B0%E7%81%A3%E8%87%BA%E4%B8%AD%E5%B8%82%E6%9D%B1%E5%8B%A2%E5%8D%80%E5%8C%97%E8%88%88%E9%87%8C%E6%9D%B1%E9%97%9C%E8%B7%AF%E4%B8%83%E6%AE%B5508%E8%99%9F,+1%E6%A8%93,+%E9%BA%A5%E7%95%B6%E5%8B%9E-%E6%9D%B1%E5%8B%A2%E4%B8%AD%E6%AD%A3%E9%A4%90%E5%BB%B3%EF%BC%8D%E8%A8%AD%E6%9C%89%E5%BE%97%E4%BE%86%E9%80%9F/%E5%8F%B0%E7%81%A3%E8%87%BA%E4%B8%AD%E5%B8%82%E5%8C%97%E5%8D%80%E8%B3%B4%E6%97%BA%E9%87%8C%E6%96%87%E5%BF%83%E8%B7%AF%E5%9B%9B%E6%AE%B5182%E8%99%9F,+B1%E4%B9%8B1,+loop%E8%BF%B4%E5%9C%88%E5%AF%86%E5%AE%A4%E9%80%83%E8%84%AB+%E6%81%90%E6%80%96%E9%A4%A8(%E9%99%BD%E4%BF%A1%E9%8A%80%E8%A1%8C%E9%9A%94%E5%A3%81)/data=!4m14!4m13!1m5!1m1!19sChIJS3WaSWAcaTQRHr3itoeC9HE!2m2!1d120.82445799999999!2d24.2580167!1m5!1m1!19sChIJgePVducXaTQRJeuzxy_tJis!2m2!1d120.67433849999999!2d24.173682499999998!3e0?entry=gemini&utm_source=gemini&utm_campaign=gem-default", "visual": {"icon": "🏮", "bg": "linear-gradient(135deg, #431407 0%, #9a3412 50%, #1c1917 100%)", "accent": "#fdba74"}}, {"id": "apocalypse", "name": "末日浩劫", "studio": "AngeLost 真人實境密室", "source": "逃脫吧", "district": "北區", "difficulty": "medium", "difficultyLabel": "中度玩家", "style": "fun", "styleLabel": "團隊合作", "priceNum": 650, "priceText": "$650 起/人", "players": "4–8 人", "duration": "約 90 分鐘", "rating": "4.5 ★ (323)", "distanceKm": 31.6, "driveMin": 45, "routeNote": "經國道4號", "address": "台中市北區中清路一段100號 B棟14樓", "summary": "強調團隊分工與互動操作的末日求生主題，非純恐怖路線，適合喜歡動腦解謎與夥伴並肩作戰的團體。", "tags": ["團隊合作", "互動操作", "末日求生"], "themeUrl": "https://escape.bar/game/24495", "bookingUrl": "https://escape.bar/game/24495", "mapUrl": "https://www.google.com/maps/dir/%E5%8F%B0%E7%81%A3%E8%87%BA%E4%B8%AD%E5%B8%82%E6%9D%B1%E5%8B%A2%E5%8D%80%E5%8C%97%E8%88%88%E9%87%8C%E6%9D%B1%E9%97%9C%E8%B7%AF%E4%B8%83%E6%AE%B5508%E8%99%9F,+1%E6%A8%93,+%E9%BA%A5%E7%95%B6%E5%8B%9E-%E6%9D%B1%E5%8B%A2%E4%B8%AD%E6%AD%A3%E9%A4%90%E5%BB%B3%EF%BC%8D%E8%A8%AD%E6%9C%89%E5%BE%97%E4%BE%86%E9%80%9F/%E5%8F%B0%E7%81%A3%E8%87%BA%E4%B8%AD%E5%B8%82%E5%8C%97%E5%8D%80%E4%B8%AD%E6%B8%85%E8%B7%AF%E4%B8%80%E6%AE%B5100%E8%99%9F,+%E4%B9%8B%E4%B8%80,+B%E6%A3%9F14%E6%A8%93,+AngeLost%E7%9C%9F%E4%BA%BA%E5%AF%A6%E5%A2%83%E5%AF%86%E5%AE%A4/data=!4m14!4m13!1m5!1m1!19sChIJS3WaSWAcaTQRHr3itoeC9HE!2m2!1d120.82445799999999!2d24.2580167!1m5!1m1!19sChIJW3J730A9aTQR8X5EKNEZR0M!2m2!1d120.677503!2d24.1536483!3e0?entry=gemini&utm_source=gemini&utm_campaign=gem-default", "visual": {"icon": "☢️", "bg": "linear-gradient(135deg, #1e293b 0%, #0369a1 55%, #0f172a 100%)", "accent": "#7dd3fc"}}, {"id": "tou_qi", "name": "頭七", "studio": "Loop 迴圈（旗艦館）", "source": "Loop 迴圈", "district": "北屯區", "difficulty": "easy", "difficultyLabel": "新手入門", "style": "mild", "styleLabel": "台式微恐", "priceNum": 430, "priceText": "平日 $430起 / 假日 $500起", "players": "2–6 人", "duration": "60 分鐘", "rating": "4.6 ★ (637)", "distanceKm": 29.9, "driveMin": 37, "routeNote": "經國道1號", "address": "台中市北屯區文心路四段188號 1樓", "summary": "Loop 迴圈最受歡迎的台灣民俗微恐主題之一，場景貼近生活、氣氛營造到位但不過度驚嚇，價格親民且 2 人就能玩。", "tags": ["新手入門", "台灣民俗", "高CP值"], "themeUrl": "https://loopescape.com/rooms", "bookingUrl": "https://loopescape.com/booking", "mapUrl": "https://www.google.com/maps/dir/%E5%8F%B0%E7%81%A3%E8%87%BA%E4%B8%AD%E5%B8%82%E6%9D%B1%E5%8B%A2%E5%8D%80%E5%8C%97%E8%88%88%E9%87%8C%E6%9D%B1%E9%97%9C%E8%B7%AF%E4%B8%83%E6%AE%B5508%E8%99%9F,+1%E6%A8%93,+%E9%BA%A5%E7%95%B6%E5%8B%9E-%E6%9D%B1%E5%8B%A2%E4%B8%AD%E6%AD%A3%E9%A4%90%E5%BB%B3%EF%BC%8D%E8%A8%AD%E6%9C%89%E5%BE%97%E4%BE%86%E9%80%9F/%E5%8F%B0%E7%81%A3%E8%87%BA%E4%B8%AD%E5%B8%82%E5%8C%97%E5%B1%AF%E5%8D%80%E8%B3%B4%E6%97%BA%E9%87%8C%E6%96%87%E5%BF%83%E8%B7%AF%E5%9B%9B%E6%AE%B5188%E8%99%9F,+loop%E8%BF%B4%E5%9C%88%E5%AF%86%E5%AE%A4%E9%80%83%E8%84%AB%E6%97%97%E8%89%A6%E5%BA%97/data=!4m14!4m13!1m5!1m1!19sChIJS3WaSWAcaTQRHr3itoeC9HE!2m2!1d120.82445799999999!2d24.2580167!1m5!1m1!19sChIJyeAVdOYXaTQRpW0kWR3NW4I!2m2!1d120.6749322!2d24.173502499999998!3e0?entry=gemini&utm_source=gemini&utm_campaign=gem-default", "visual": {"icon": "🪔", "bg": "linear-gradient(135deg, #27272a 0%, #581c87 55%, #09090b 100%)", "accent": "#e9d5ff"}}, {"id": "ling_zhen_yin", "name": "靈震陰", "studio": "Loop 迴圈（旗艦館）", "source": "Loop 迴圈", "district": "北屯區", "difficulty": "easy", "difficultyLabel": "新手入門", "style": "horror", "styleLabel": "恐怖驚悚", "priceNum": 550, "priceText": "平日 $550起 / 假日 $650起", "players": "3–8 人", "duration": "60 分鐘", "rating": "4.6 ★ (529)", "distanceKm": 29.9, "driveMin": 37, "routeNote": "經國道1號", "address": "台中市北屯區文心路四段188號 1樓", "summary": "東方殭屍與道士題材的緊張刺激密室，謎題不刁鑽但節奏緊湊，特別適合喜歡港片殭屍元素的朋友組隊挑戰。", "tags": ["新手入門", "東方殭屍", "緊張刺激"], "themeUrl": "https://loopescape.com/rooms", "bookingUrl": "https://loopescape.com/booking", "mapUrl": "https://www.google.com/maps/dir/%E5%8F%B0%E7%81%A3%E8%87%BA%E4%B8%AD%E5%B8%82%E6%9D%B1%E5%8B%A2%E5%8D%80%E5%8C%97%E8%88%88%E9%87%8C%E6%9D%B1%E9%97%9C%E8%B7%AF%E4%B8%83%E6%AE%B5508%E8%99%9F,+1%E6%A8%93,+%E9%BA%A5%E7%95%B6%E5%8B%9E-%E6%9D%B1%E5%8B%A2%E4%B8%AD%E6%AD%A3%E9%A4%90%E5%BB%B3%EF%BC%8D%E8%A8%AD%E6%9C%89%E5%BE%97%E4%BE%86%E9%80%9F/%E5%8F%B0%E7%81%A3%E8%87%BA%E4%B8%AD%E5%B8%82%E5%8C%97%E5%B1%AF%E5%8D%80%E8%B3%B4%E6%97%BA%E9%87%8C%E6%96%87%E5%BF%83%E8%B7%AF%E5%9B%9B%E6%AE%B5188%E8%99%9F,+loop%E8%BF%B4%E5%9C%88%E5%AF%86%E5%AE%A4%E9%80%83%E8%84%AB%E6%97%97%E8%89%A6%E5%BA%97/data=!4m14!4m13!1m5!1m1!19sChIJS3WaSWAcaTQRHr3itoeC9HE!2m2!1d120.82445799999999!2d24.2580167!1m5!1m1!19sChIJyeAVdOYXaTQRpW0kWR3NW4I!2m2!1d120.6749322!2d24.173502499999998!3e0?entry=gemini&utm_source=gemini&utm_campaign=gem-default", "visual": {"icon": "📜", "bg": "linear-gradient(135deg, #3f0d12 0%, #881337 55%, #111827 100%)", "accent": "#fda4af"}}, {"id": "xia_shui_dao", "name": "嚇水道", "studio": "Loop 迴圈（旗艦館）", "source": "Loop 迴圈", "district": "北屯區", "difficulty": "easy", "difficultyLabel": "新手入門", "style": "horror", "styleLabel": "恐怖驚悚", "priceNum": 380, "priceText": "平日 $380起 / 假日 $450起", "players": "2–6 人", "duration": "60 分鐘", "rating": "4.3 ★ (636)", "distanceKm": 29.9, "driveMin": 37, "routeNote": "經國道1號", "address": "台中市北屯區文心路四段188號 1樓", "summary": "以幽暗下水道與小丑傳說打造的入門級恐怖密室，票價超親民，適合想花小錢體驗尖叫快感的新手。", "tags": ["新手入門", "下水道驚悚", "超平價"], "themeUrl": "https://loopescape.com/rooms", "bookingUrl": "https://loopescape.com/booking", "mapUrl": "https://www.google.com/maps/dir/%E5%8F%B0%E7%81%A3%E8%87%BA%E4%B8%AD%E5%B8%82%E6%9D%B1%E5%8B%A2%E5%8D%80%E5%8C%97%E8%88%88%E9%87%8C%E6%9D%B1%E9%97%9C%E8%B7%AF%E4%B8%83%E6%AE%B5508%E8%99%9F,+1%E6%A8%93,+%E9%BA%A5%E7%95%B6%E5%8B%9E-%E6%9D%B1%E5%8B%A2%E4%B8%AD%E6%AD%A3%E9%A4%90%E5%BB%B3%EF%BC%8D%E8%A8%AD%E6%9C%89%E5%BE%97%E4%BE%86%E9%80%9F/%E5%8F%B0%E7%81%A3%E8%87%BA%E4%B8%AD%E5%B8%82%E5%8C%97%E5%B1%AF%E5%8D%80%E8%B3%B4%E6%97%BA%E9%87%8C%E6%96%87%E5%BF%83%E8%B7%AF%E5%9B%9B%E6%AE%B5188%E8%99%9F,+loop%E8%BF%B4%E5%9C%88%E5%AF%86%E5%AE%A4%E9%80%83%E8%84%AB%E6%97%97%E8%89%A6%E5%BA%97/data=!4m14!4m13!1m5!1m1!19sChIJS3WaSWAcaTQRHr3itoeC9HE!2m2!1d120.82445799999999!2d24.2580167!1m5!1m1!19sChIJyeAVdOYXaTQRpW0kWR3NW4I!2m2!1d120.6749322!2d24.173502499999998!3e0?entry=gemini&utm_source=gemini&utm_campaign=gem-default", "visual": {"icon": "🎈", "bg": "linear-gradient(135deg, #18181b 0%, #991b1b 60%, #09090b 100%)", "accent": "#f87171"}}, {"id": "umbrella", "name": "傘", "studio": "Loop 迴圈（旗艦館）", "source": "Loop 迴圈", "district": "北屯區", "difficulty": "easy", "difficultyLabel": "新手入門", "style": "horror", "styleLabel": "恐怖驚悚", "priceNum": 450, "priceText": "約 $450 起/人", "players": "2–6 人", "duration": "60 分鐘", "rating": "4.1 ★ (680)", "distanceKm": 29.9, "driveMin": 37, "routeNote": "經國道1號", "address": "台中市北屯區文心路四段188號 1樓", "summary": "「在室內撐傘會招來什麼？」圍繞台灣民間禁忌展開的驚悚密室，題目難度適中但刺激感十足。", "tags": ["新手入門", "民間禁忌", "2-6人"], "themeUrl": "https://loopescape.com/rooms", "bookingUrl": "https://loopescape.com/booking", "mapUrl": "https://www.google.com/maps/dir/%E5%8F%B0%E7%81%A3%E8%87%BA%E4%B8%AD%E5%B8%82%E6%9D%B1%E5%8B%A2%E5%8D%80%E5%8C%97%E8%88%88%E9%87%8C%E6%9D%B1%E9%97%9C%E8%B7%AF%E4%B8%83%E6%AE%B5508%E8%99%9F,+1%E6%A8%93,+%E9%BA%A5%E7%95%B6%E5%8B%9E-%E6%9D%B1%E5%8B%A2%E4%B8%AD%E6%AD%A3%E9%A4%90%E5%BB%B3%EF%BC%8D%E8%A8%AD%E6%9C%89%E5%BE%97%E4%BE%86%E9%80%9F/%E5%8F%B0%E7%81%A3%E8%87%BA%E4%B8%AD%E5%B8%82%E5%8C%97%E5%B1%AF%E5%8D%80%E8%B3%B4%E6%97%BA%E9%87%8C%E6%96%87%E5%BF%83%E8%B7%AF%E5%9B%9B%E6%AE%B5188%E8%99%9F,+loop%E8%BF%B4%E5%9C%88%E5%AF%86%E5%AE%A4%E9%80%83%E8%84%AB%E6%97%97%E8%89%A6%E5%BA%97/data=!4m14!4m13!1m5!1m1!19sChIJS3WaSWAcaTQRHr3itoeC9HE!2m2!1d120.82445799999999!2d24.2580167!1m5!1m1!19sChIJyeAVdOYXaTQRpW0kWR3NW4I!2m2!1d120.6749322!2d24.173502499999998!3e0?entry=gemini&utm_source=gemini&utm_campaign=gem-default", "visual": {"icon": "☂️", "bg": "linear-gradient(135deg, #1f2937 0%, #7f1d1d 55%, #09090b 100%)", "accent": "#fca5a5"}}, {"id": "toy_night", "name": "玩具驚魂夜", "studio": "Loop 迴圈（旗艦館）", "source": "Loop 迴圈", "district": "北屯區", "difficulty": "easy", "difficultyLabel": "新手入門", "style": "fun", "styleLabel": "輕鬆歡樂", "priceNum": 450, "priceText": "約 $400–$500/人", "players": "4–12 人", "duration": "60 分鐘", "rating": "4.1 ★ (467)", "distanceKm": 29.9, "driveMin": 37, "routeNote": "經國道1號", "address": "台中市北屯區文心路四段188號 1樓", "summary": "別被名字騙了！這是 Loop 旗艦館少數不恐怖的輕鬆歡樂主題，支援多達 12 人同樂，非常適合大家庭或公司團體。", "tags": ["新手入門", "不恐怖", "最多12人"], "themeUrl": "https://loopescape.com/rooms", "bookingUrl": "https://loopescape.com/booking", "mapUrl": "https://www.google.com/maps/dir/%E5%8F%B0%E7%81%A3%E8%87%BA%E4%B8%AD%E5%B8%82%E6%9D%B1%E5%8B%A2%E5%8D%80%E5%8C%97%E8%88%88%E9%87%8C%E6%9D%B1%E9%97%9C%E8%B7%AF%E4%B8%83%E6%AE%B5508%E8%99%9F,+1%E6%A8%93,+%E9%BA%A5%E7%95%B6%E5%8B%9E-%E6%9D%B1%E5%8B%A2%E4%B8%AD%E6%AD%A3%E9%A4%90%E5%BB%B3%EF%BC%8D%E8%A8%AD%E6%9C%89%E5%BE%97%E4%BE%86%E9%80%9F/%E5%8F%B0%E7%81%A3%E8%87%BA%E4%B8%AD%E5%B8%82%E5%8C%97%E5%B1%AF%E5%8D%80%E8%B3%B4%E6%97%BA%E9%87%8C%E6%96%87%E5%BF%83%E8%B7%AF%E5%9B%9B%E6%AE%B5188%E8%99%9F,+loop%E8%BF%B4%E5%9C%88%E5%AF%86%E5%AE%A4%E9%80%83%E8%84%AB%E6%97%97%E8%89%A6%E5%BA%97/data=!4m14!4m13!1m5!1m1!19sChIJS3WaSWAcaTQRHr3itoeC9HE!2m2!1d120.82445799999999!2d24.2580167!1m5!1m1!19sChIJyeAVdOYXaTQRpW0kWR3NW4I!2m2!1d120.6749322!2d24.173502499999998!3e0?entry=gemini&utm_source=gemini&utm_campaign=gem-default", "visual": {"icon": "🧸", "bg": "linear-gradient(135deg, #065f46 0%, #0d9488 55%, #134e4a 100%)", "accent": "#99f6e4"}}, {"id": "huizhen_school", "name": "惠貞女子高校", "studio": "Loop 迴圈（旗艦館）", "source": "Loop 迴圈", "district": "北屯區", "difficulty": "medium", "difficultyLabel": "中度玩家", "style": "horror", "styleLabel": "校園恐怖", "priceNum": 650, "priceText": "約 $650 起/人", "players": "4–12 人", "duration": "90 分鐘", "rating": "4.6 ★ (1,210)", "distanceKm": 29.9, "driveMin": 37, "routeNote": "經國道1號", "address": "台中市北屯區文心路四段188號 1樓", "summary": "Loop 迴圈評價數破千的經典廢棄校園大作！逼真教室場景加上壓迫感十足的校園靈異氛圍，適合喜歡恐怖校園故事的中度玩家。", "tags": ["千人好評", "廢棄校園", "場景逼真"], "themeUrl": "https://loopescape.com/rooms", "bookingUrl": "https://loopescape.com/booking", "mapUrl": "https://www.google.com/maps/dir/%E5%8F%B0%E7%81%A3%E8%87%BA%E4%B8%AD%E5%B8%82%E6%9D%B1%E5%8B%A2%E5%8D%80%E5%8C%97%E8%88%88%E9%87%8C%E6%9D%B1%E9%97%9C%E8%B7%AF%E4%B8%83%E6%AE%B5508%E8%99%9F,+1%E6%A8%93,+%E9%BA%A5%E7%95%B6%E5%8B%9E-%E6%9D%B1%E5%8B%A2%E4%B8%AD%E6%AD%A3%E9%A4%90%E5%BB%B3%EF%BC%8D%E8%A8%AD%E6%9C%89%E5%BE%97%E4%BE%86%E9%80%9F/%E5%8F%B0%E7%81%A3%E8%87%BA%E4%B8%AD%E5%B8%82%E5%8C%97%E5%B1%AF%E5%8D%80%E8%B3%B4%E6%97%BA%E9%87%8C%E6%96%87%E5%BF%83%E8%B7%AF%E5%9B%9B%E6%AE%B5188%E8%99%9F,+loop%E8%BF%B4%E5%9C%88%E5%AF%86%E5%AE%A4%E9%80%83%E8%84%AB%E6%97%97%E8%89%A6%E5%BA%97/data=!4m14!4m13!1m5!1m1!19sChIJS3WaSWAcaTQRHr3itoeC9HE!2m2!1d120.82445799999999!2d24.2580167!1m5!1m1!19sChIJyeAVdOYXaTQRpW0kWR3NW4I!2m2!1d120.6749322!2d24.173502499999998!3e0?entry=gemini&utm_source=gemini&utm_campaign=gem-default", "visual": {"icon": "🏫", "bg": "linear-gradient(135deg, #1e1b4b 0%, #7f1d1d 55%, #09090b 100%)", "accent": "#f87171"}}, {"id": "e_yun", "name": "厄孕", "studio": "Loop 迴圈（文心本館）", "source": "Loop 迴圈", "district": "北屯區", "difficulty": "easy", "difficultyLabel": "新手入門", "style": "horror", "styleLabel": "民俗恐怖", "priceNum": 550, "priceText": "約 $550 起/人", "players": "2–6 人", "duration": "60 分鐘", "rating": "4.7 ★ (156)", "distanceKm": 31.2, "driveMin": 37, "routeNote": "經國道1號", "address": "台中市北屯區文心路四段81號 17樓", "summary": "文心本館評價最高的新手恐怖主題，以台灣民宅與小廟為場景，氛圍細膩逼真、解謎順暢不卡關。", "tags": ["新手入門", "台灣民宅小廟", "高評價"], "themeUrl": "https://loopescape.com/rooms", "bookingUrl": "https://loopescape.com/booking", "mapUrl": "https://www.google.com/maps/dir/%E5%8F%B0%E7%81%A3%E8%87%BA%E4%B8%AD%E5%B8%82%E6%9D%B1%E5%8B%A2%E5%8D%80%E5%8C%97%E8%88%88%E9%87%8C%E6%9D%B1%E9%97%9C%E8%B7%AF%E4%B8%83%E6%AE%B5508%E8%99%9F,+1%E6%A8%93,+%E9%BA%A5%E7%95%B6%E5%8B%9E-%E6%9D%B1%E5%8B%A2%E4%B8%AD%E6%AD%A3%E9%A4%90%E5%BB%B3%EF%BC%8D%E8%A8%AD%E6%9C%89%E5%BE%97%E4%BE%86%E9%80%9F/%E5%8F%B0%E7%81%A3%E8%87%BA%E4%B8%AD%E5%B8%82%E5%8C%97%E5%B1%AF%E5%8D%80%E6%B0%B4%E6%B9%B3%E9%87%8C%E6%96%87%E5%BF%83%E8%B7%AF%E5%9B%9B%E6%AE%B581%E8%99%9F,+17+%E6%A8%93+%E8%8F%AF%E5%8D%97+%E9%8A%80%E8%A1%8C+%E6%A8%93+%E4%B8%8A,+LOOP%E8%BF%B4%E5%9C%88%E5%AF%86%E5%AE%A4%E9%80%83%E8%84%AB+%E6%96%87%E5%BF%83%E6%9C%AC%E9%A4%A8/data=!4m14!4m13!1m5!1m1!19sChIJS3WaSWAcaTQRHr3itoeC9HE!2m2!1d120.82445799999999!2d24.2580167!1m5!1m1!19sChIJwW4Ek9EXaTQRlyz4-N9Usvg!2m2!1d120.67267989999999!2d24.174223599999998!3e0?entry=gemini&utm_source=gemini&utm_campaign=gem-default", "visual": {"icon": "⛩️", "bg": "linear-gradient(135deg, #450a0a 0%, #7c2d12 55%, #111827 100%)", "accent": "#fdba74"}}, {"id": "survivor", "name": "倖存者", "studio": "Loop 迴圈（文心本館）", "source": "Loop 迴圈", "district": "北屯區", "difficulty": "easy", "difficultyLabel": "新手入門", "style": "fun", "styleLabel": "全機關互動", "priceNum": 400, "priceText": "平日 $400 / 假日 $500", "players": "4–10 人", "duration": "60 分鐘", "rating": "3.9 ★ (334)", "distanceKm": 31.2, "driveMin": 37, "routeNote": "經國道1號", "address": "台中市北屯區文心路四段81號 17樓", "summary": "空難求生題材的全機關密室，完全不恐怖、著重動手操作與團隊配合，適合初次接觸密室逃脫的新手團體。", "tags": ["新手入門", "不恐怖", "機關重重"], "themeUrl": "https://loopescape.com/rooms", "bookingUrl": "https://loopescape.com/booking", "mapUrl": "https://www.google.com/maps/dir/%E5%8F%B0%E7%81%A3%E8%87%BA%E4%B8%AD%E5%B8%82%E6%9D%B1%E5%8B%A2%E5%8D%80%E5%8C%97%E8%88%88%E9%87%8C%E6%9D%B1%E9%97%9C%E8%B7%AF%E4%B8%83%E6%AE%B5508%E8%99%9F,+1%E6%A8%93,+%E9%BA%A5%E7%95%B6%E5%8B%9E-%E6%9D%B1%E5%8B%A2%E4%B8%AD%E6%AD%A3%E9%A4%90%E5%BB%B3%EF%BC%8D%E8%A8%AD%E6%9C%89%E5%BE%97%E4%BE%86%E9%80%9F/%E5%8F%B0%E7%81%A3%E8%87%BA%E4%B8%AD%E5%B8%82%E5%8C%97%E5%B1%AF%E5%8D%80%E6%B0%B4%E6%B9%B3%E9%87%8C%E6%96%87%E5%BF%83%E8%B7%AF%E5%9B%9B%E6%AE%B581%E8%99%9F,+17+%E6%A8%93+%E8%8F%AF%E5%8D%97+%E9%8A%80%E8%A1%8C+%E6%A8%93+%E4%B8%8A,+LOOP%E8%BF%B4%E5%9C%88%E5%AF%86%E5%AE%A4%E9%80%83%E8%84%AB+%E6%96%87%E5%BF%83%E6%9C%AC%E9%A4%A8/data=!4m14!4m13!1m5!1m1!19sChIJS3WaSWAcaTQRHr3itoeC9HE!2m2!1d120.82445799999999!2d24.2580167!1m5!1m1!19sChIJwW4Ek9EXaTQRlyz4-N9Usvg!2m2!1d120.67267989999999!2d24.174223599999998!3e0?entry=gemini&utm_source=gemini&utm_campaign=gem-default", "visual": {"icon": "✈️", "bg": "linear-gradient(135deg, #0c4a6e 0%, #0284c7 55%, #0f172a 100%)", "accent": "#7dd3fc"}}, {"id": "twins", "name": "雙子的懺悔", "studio": "Loop 迴圈（文心本館）", "source": "Loop 迴圈", "district": "北屯區", "difficulty": "easy", "difficultyLabel": "新手入門", "style": "fun", "styleLabel": "輕鬆邏輯", "priceNum": 400, "priceText": "約 $400–$500/人", "players": "2–6 人", "duration": "60 分鐘", "rating": "3.7 ★ (312)", "distanceKm": 31.2, "driveMin": 37, "routeNote": "經國道1號", "address": "台中市北屯區文心路四段81號 17樓", "summary": "希臘風格的輕鬆邏輯解謎密室，零恐怖元素且 2 人即可成行，適合想純粹享受推理樂趣的新手。", "tags": ["新手入門", "不恐怖", "謎題邏輯"], "themeUrl": "https://loopescape.com/rooms", "bookingUrl": "https://loopescape.com/booking", "mapUrl": "https://www.google.com/maps/dir/%E5%8F%B0%E7%81%A3%E8%87%BA%E4%B8%AD%E5%B8%82%E6%9D%B1%E5%8B%A2%E5%8D%80%E5%8C%97%E8%88%88%E9%87%8C%E6%9D%B1%E9%97%9C%E8%B7%AF%E4%B8%83%E6%AE%B5508%E8%99%9F,+1%E6%A8%93,+%E9%BA%A5%E7%95%B6%E5%8B%9E-%E6%9D%B1%E5%8B%A2%E4%B8%AD%E6%AD%A3%E9%A4%90%E5%BB%B3%EF%BC%8D%E8%A8%AD%E6%9C%89%E5%BE%97%E4%BE%86%E9%80%9F/%E5%8F%B0%E7%81%A3%E8%87%BA%E4%B8%AD%E5%B8%82%E5%8C%97%E5%B1%AF%E5%8D%80%E6%B0%B4%E6%B9%B3%E9%87%8C%E6%96%87%E5%BF%83%E8%B7%AF%E5%9B%9B%E6%AE%B581%E8%99%9F,+17+%E6%A8%93+%E8%8F%AF%E5%8D%97+%E9%8A%80%E8%A1%8C+%E6%A8%93+%E4%B8%8A,+LOOP%E8%BF%B4%E5%9C%88%E5%AF%86%E5%AE%A4%E9%80%83%E8%84%AB+%E6%96%87%E5%BF%83%E6%9C%AC%E9%A4%A8/data=!4m14!4m13!1m5!1m1!19sChIJS3WaSWAcaTQRHr3itoeC9HE!2m2!1d120.82445799999999!2d24.2580167!1m5!1m1!19sChIJwW4Ek9EXaTQRlyz4-N9Usvg!2m2!1d120.67267989999999!2d24.174223599999998!3e0?entry=gemini&utm_source=gemini&utm_campaign=gem-default", "visual": {"icon": "🏛️", "bg": "linear-gradient(135deg, #1e3a8a 0%, #3b82f6 55%, #172554 100%)", "accent": "#bfdbfe"}}, {"id": "yu_mou", "name": "獄謀", "studio": "Loop 迴圈（文心本館）", "source": "Loop 迴圈", "district": "北屯區", "difficulty": "medium", "difficultyLabel": "中度玩家", "style": "fun", "styleLabel": "團隊越獄", "priceNum": 450, "priceText": "約 $450–$550/人", "players": "4–12 人", "duration": "60 分鐘", "rating": "3.8 ★ (419)", "distanceKm": 31.2, "driveMin": 37, "routeNote": "經國道1號", "address": "台中市北屯區文心路四段81號 17樓", "summary": "經典監禁逃脫密室，考驗團隊溝通與邏輯推理，無恐怖元素，適合中大型團體一起腦力激盪。", "tags": ["中度玩家", "不恐怖", "監禁逃脫"], "themeUrl": "https://loopescape.com/rooms", "bookingUrl": "https://loopescape.com/booking", "mapUrl": "https://www.google.com/maps/dir/%E5%8F%B0%E7%81%A3%E8%87%BA%E4%B8%AD%E5%B8%82%E6%9D%B1%E5%8B%A2%E5%8D%80%E5%8C%97%E8%88%88%E9%87%8C%E6%9D%B1%E9%97%9C%E8%B7%AF%E4%B8%83%E6%AE%B5508%E8%99%9F,+1%E6%A8%93,+%E9%BA%A5%E7%95%B6%E5%8B%9E-%E6%9D%B1%E5%8B%A2%E4%B8%AD%E6%AD%A3%E9%A4%90%E5%BB%B3%EF%BC%8D%E8%A8%AD%E6%9C%89%E5%BE%97%E4%BE%86%E9%80%9F/%E5%8F%B0%E7%81%A3%E8%87%BA%E4%B8%AD%E5%B8%82%E5%8C%97%E5%B1%AF%E5%8D%80%E6%B0%B4%E6%B9%B3%E9%87%8C%E6%96%87%E5%BF%83%E8%B7%AF%E5%9B%9B%E6%AE%B581%E8%99%9F,+17+%E6%A8%93+%E8%8F%AF%E5%8D%97+%E9%8A%80%E8%A1%8C+%E6%A8%93+%E4%B8%8A,+LOOP%E8%BF%B4%E5%9C%88%E5%AF%86%E5%AE%A4%E9%80%83%E8%84%AB+%E6%96%87%E5%BF%83%E6%9C%AC%E9%A4%A8/data=!4m14!4m13!1m5!1m1!19sChIJS3WaSWAcaTQRHr3itoeC9HE!2m2!1d120.82445799999999!2d24.2580167!1m5!1m1!19sChIJwW4Ek9EXaTQRlyz4-N9Usvg!2m2!1d120.67267989999999!2d24.174223599999998!3e0?entry=gemini&utm_source=gemini&utm_campaign=gem-default", "visual": {"icon": "⛓️", "bg": "linear-gradient(135deg, #334155 0%, #475569 55%, #0f172a 100%)", "accent": "#cbd5e1"}}, {"id": "doll", "name": "娃娃", "studio": "Loop 迴圈（文心本館）", "source": "Loop 迴圈", "district": "北屯區", "difficulty": "medium", "difficultyLabel": "中度玩家", "style": "horror", "styleLabel": "古宅恐怖", "priceNum": 550, "priceText": "約 $550 起/人", "players": "4–8 人", "duration": "60 分鐘", "rating": "4.1 ★ (437)", "distanceKm": 31.2, "driveMin": 37, "routeNote": "經國道1號", "address": "台中市北屯區文心路四段81號 17樓", "summary": "古宅懸疑與詭異人偶交織的恐怖主題，機關與氣氛營造兼具，適合已有密室經驗、想挑戰膽量的玩家。", "tags": ["中度玩家", "古宅懸疑", "恐怖驚悚"], "themeUrl": "https://loopescape.com/rooms", "bookingUrl": "https://loopescape.com/booking", "mapUrl": "https://www.google.com/maps/dir/%E5%8F%B0%E7%81%A3%E8%87%BA%E4%B8%AD%E5%B8%82%E6%9D%B1%E5%8B%A2%E5%8D%80%E5%8C%97%E8%88%88%E9%87%8C%E6%9D%B1%E9%97%9C%E8%B7%AF%E4%B8%83%E6%AE%B5508%E8%99%9F,+1%E6%A8%93,+%E9%BA%A5%E7%95%B6%E5%8B%9E-%E6%9D%B1%E5%8B%A2%E4%B8%AD%E6%AD%A3%E9%A4%90%E5%BB%B3%EF%BC%8D%E8%A8%AD%E6%9C%89%E5%BE%97%E4%BE%86%E9%80%9F/%E5%8F%B0%E7%81%A3%E8%87%BA%E4%B8%AD%E5%B8%82%E5%8C%97%E5%B1%AF%E5%8D%80%E6%B0%B4%E6%B9%B3%E9%87%8C%E6%96%87%E5%BF%83%E8%B7%AF%E5%9B%9B%E6%AE%B581%E8%99%9F,+17+%E6%A8%93+%E8%8F%AF%E5%8D%97+%E9%8A%80%E8%A1%8C+%E6%A8%93+%E4%B8%8A,+LOOP%E8%BF%B4%E5%9C%88%E5%AF%86%E5%AE%A4%E9%80%83%E8%84%AB+%E6%96%87%E5%BF%83%E6%9C%AC%E9%A4%A8/data=!4m14!4m13!1m5!1m1!19sChIJS3WaSWAcaTQRHr3itoeC9HE!2m2!1d120.82445799999999!2d24.2580167!1m5!1m1!19sChIJwW4Ek9EXaTQRlyz4-N9Usvg!2m2!1d120.67267989999999!2d24.174223599999998!3e0?entry=gemini&utm_source=gemini&utm_campaign=gem-default", "visual": {"icon": "🪆", "bg": "linear-gradient(135deg, #3b0764 0%, #831843 55%, #09090b 100%)", "accent": "#f9a8d4"}}, {"id": "grandma", "name": "外婆", "studio": "Mr.Myth 謎先生密室逃脫", "source": "謎先生", "district": "西區", "difficulty": "easy", "difficultyLabel": "輕度解謎", "style": "mild", "styleLabel": "微微恐・溫暖劇情", "priceNum": 550, "priceText": "$550 起/人", "players": "2–5 人", "duration": "60 分鐘", "rating": "4.7 ★ (240)", "distanceKm": 32.3, "driveMin": 42, "routeNote": "經國道4號", "address": "台中市西區市府路39號 10樓", "summary": "「一段不該被遺忘的回憶。」台語親情劇情搭配超逼真懷舊場景，幾乎不恐怖、謎題輕鬆，帶給玩家滿滿感動與沉浸體驗。", "tags": ["輕度解謎", "懷舊場景", "溫暖親情"], "themeUrl": "https://www.mrmyth.tw/rooms/grandma", "bookingUrl": "https://www.mrmyth.tw/rooms/grandma", "mapUrl": "https://www.google.com/maps/dir/%E5%8F%B0%E7%81%A3%E8%87%BA%E4%B8%AD%E5%B8%82%E6%9D%B1%E5%8B%A2%E5%8D%80%E5%8C%97%E8%88%88%E9%87%8C%E6%9D%B1%E9%97%9C%E8%B7%AF%E4%B8%83%E6%AE%B5508%E8%99%9F,+1%E6%A8%93,+%E9%BA%A5%E7%95%B6%E5%8B%9E-%E6%9D%B1%E5%8B%A2%E4%B8%AD%E6%AD%A3%E9%A4%90%E5%BB%B3%EF%BC%8D%E8%A8%AD%E6%9C%89%E5%BE%97%E4%BE%86%E9%80%9F/%E5%8F%B0%E7%81%A3%E8%87%BA%E4%B8%AD%E5%B8%82%E8%A5%BF%E5%8D%80%E5%88%A9%E6%B0%91%E9%87%8C%E5%B8%82%E5%BA%9C%E8%B7%AF39%E8%99%9F,+10%E6%A8%93,+%E8%AC%8E%E5%85%88%E7%94%9F%E5%AF%86%E5%AE%A4%E9%80%83%E8%84%AB+%E5%8F%B0%E4%B8%AD%E5%AF%86%E5%AE%A4/data=!4m14!4m13!1m5!1m1!19sChIJS3WaSWAcaTQRHr3itoeC9HE!2m2!1d120.82445799999999!2d24.2580167!1m5!1m1!19sChIJsbU9wp49aTQRx0rMlT2HRbs!2m2!1d120.6779131!2d24.1379043!3e0?entry=gemini&utm_source=gemini&utm_campaign=gem-default", "visual": {"icon": "🏡", "bg": "linear-gradient(135deg, #78350f 0%, #b45309 55%, #451a03 100%)", "accent": "#fde68a"}}, {"id": "gui_dian", "name": "詭店", "studio": "Mr.Myth 謎先生密室逃脫", "source": "謎先生", "district": "西區", "difficulty": "medium", "difficultyLabel": "中度解謎", "style": "mild", "styleLabel": "微恐・NPC演繹", "priceNum": 850, "priceText": "$850 起/人", "players": "2–6 人", "duration": "80 分鐘", "rating": "4.9 ★ (口碑新作)", "distanceKm": 32.3, "driveMin": 42, "routeNote": "經國道4號", "address": "台中市西區市府路39號 10樓", "summary": "「詭故事系列 Part 3」新中式旅館風格的聲光電沉浸密室！搭配專業 NPC 現場演繹，場景細節滿滿，微恐不嚇破膽卻超有氛圍。", "tags": ["新中式旅館", "聲光電特效", "NPC演繹"], "themeUrl": "https://www.mrmyth.tw/rooms", "bookingUrl": "https://www.mrmyth.tw/rooms", "mapUrl": "https://www.google.com/maps/dir/%E5%8F%B0%E7%81%A3%E8%87%BA%E4%B8%AD%E5%B8%82%E6%9D%B1%E5%8B%A2%E5%8D%80%E5%8C%97%E8%88%88%E9%87%8C%E6%9D%B1%E9%97%9C%E8%B7%AF%E4%B8%83%E6%AE%B5508%E8%99%9F,+1%E6%A8%93,+%E9%BA%A5%E7%95%B6%E5%8B%9E-%E6%9D%B1%E5%8B%A2%E4%B8%AD%E6%AD%A3%E9%A4%90%E5%BB%B3%EF%BC%8D%E8%A8%AD%E6%9C%89%E5%BE%97%E4%BE%86%E9%80%9F/%E5%8F%B0%E7%81%A3%E8%87%BA%E4%B8%AD%E5%B8%82%E8%A5%BF%E5%8D%80%E5%88%A9%E6%B0%91%E9%87%8C%E5%B8%82%E5%BA%9C%E8%B7%AF39%E8%99%9F,+10%E6%A8%93,+%E8%AC%8E%E5%85%88%E7%94%9F%E5%AF%86%E5%AE%A4%E9%80%83%E8%84%AB+%E5%8F%B0%E4%B8%AD%E5%AF%86%E5%AE%A4/data=!4m14!4m13!1m5!1m1!19sChIJS3WaSWAcaTQRHr3itoeC9HE!2m2!1d120.82445799999999!2d24.2580167!1m5!1m1!19sChIJsbU9wp49aTQRx0rMlT2HRbs!2m2!1d120.6779131!2d24.1379043!3e0?entry=gemini&utm_source=gemini&utm_campaign=gem-default", "visual": {"icon": "🏮", "bg": "linear-gradient(135deg, #4c0519 0%, #9f1239 55%, #1c1917 100%)", "accent": "#fda4af"}}, {"id": "gui_yu", "name": "詭獄", "studio": "Mr.Myth 謎先生密室逃脫", "source": "謎先生", "district": "西區", "difficulty": "medium", "difficultyLabel": "中度解謎", "style": "horror", "styleLabel": "中恐・黑暗追逐", "priceNum": 899, "priceText": "$899 起/人", "players": "2–8 人", "duration": "90 分鐘", "rating": "4.9 ★", "distanceKm": 32.3, "driveMin": 42, "routeNote": "經國道4號", "address": "台中市西區市府路39號 10樓", "summary": "「詭故事系列 Part 2」結合黑暗追逐、聲光電特效與專業 NPC 演繹，恐怖感比詭廁更升級，喜歡刺激尖叫的首選。", "tags": ["黑暗追逐", "NPC演繹", "90分鐘"], "themeUrl": "https://www.mrmyth.tw/rooms", "bookingUrl": "https://www.mrmyth.tw/rooms", "mapUrl": "https://www.google.com/maps/dir/%E5%8F%B0%E7%81%A3%E8%87%BA%E4%B8%AD%E5%B8%82%E6%9D%B1%E5%8B%A2%E5%8D%80%E5%8C%97%E8%88%88%E9%87%8C%E6%9D%B1%E9%97%9C%E8%B7%AF%E4%B8%83%E6%AE%B5508%E8%99%9F,+1%E6%A8%93,+%E9%BA%A5%E7%95%B6%E5%8B%9E-%E6%9D%B1%E5%8B%A2%E4%B8%AD%E6%AD%A3%E9%A4%90%E5%BB%B3%EF%BC%8D%E8%A8%AD%E6%9C%89%E5%BE%97%E4%BE%86%E9%80%9F/%E5%8F%B0%E7%81%A3%E8%87%BA%E4%B8%AD%E5%B8%82%E8%A5%BF%E5%8D%80%E5%88%A9%E6%B0%91%E9%87%8C%E5%B8%82%E5%BA%9C%E8%B7%AF39%E8%99%9F,+10%E6%A8%93,+%E8%AC%8E%E5%85%88%E7%94%9F%E5%AF%86%E5%AE%A4%E9%80%83%E8%84%AB+%E5%8F%B0%E4%B8%AD%E5%AF%86%E5%AE%A4/data=!4m14!4m13!1m5!1m1!19sChIJS3WaSWAcaTQRHr3itoeC9HE!2m2!1d120.82445799999999!2d24.2580167!1m5!1m1!19sChIJsbU9wp49aTQRx0rMlT2HRbs!2m2!1d120.6779131!2d24.1379043!3e0?entry=gemini&utm_source=gemini&utm_campaign=gem-default", "visual": {"icon": "🚨", "bg": "linear-gradient(135deg, #09090b 0%, #7f1d1d 55%, #18181b 100%)", "accent": "#f87171"}}, {"id": "gui_ce", "name": "詭廁", "studio": "勃根地桌遊大忠店（謎先生旗下）", "source": "謎先生 × 勃根地", "district": "西區", "difficulty": "easy", "difficultyLabel": "輕度解謎", "style": "mild", "styleLabel": "微恐・NPC演繹", "priceNum": 649, "priceText": "$649 起/人", "players": "2–6 人", "duration": "60 分鐘", "rating": "4.7 ★ (982)", "distanceKm": 35.0, "driveMin": 42, "routeNote": "經國道1號", "address": "台中市西區大忠街21號", "summary": "「詭故事系列 Part 1」爆紅口碑款！結合聲光電特效與專業 NPC 演繹，解謎難度親民，是體驗沉浸式微恐的最佳起點。", "tags": ["輕度解謎", "聲光電特效", "NPC演繹"], "themeUrl": "https://www.mrmyth.tw/rooms", "bookingUrl": "https://www.mrmyth.tw/rooms", "mapUrl": "https://www.google.com/maps/dir/%E5%8F%B0%E7%81%A3%E8%87%BA%E4%B8%AD%E5%B8%82%E6%9D%B1%E5%8B%A2%E5%8D%80%E5%8C%97%E8%88%88%E9%87%8C%E6%9D%B1%E9%97%9C%E8%B7%AF%E4%B8%83%E6%AE%B5508%E8%99%9F,+1%E6%A8%93,+%E9%BA%A5%E7%95%B6%E5%8B%9E-%E6%9D%B1%E5%8B%A2%E4%B8%AD%E6%AD%A3%E9%A4%90%E5%BB%B3%EF%BC%8D%E8%A8%AD%E6%9C%89%E5%BE%97%E4%BE%86%E9%80%9F/%E5%8F%B0%E7%81%A3%E8%87%BA%E4%B8%AD%E5%B8%82%E8%A5%BF%E5%8D%80%E5%85%AC%E5%BE%B7%E9%87%8C%E5%A4%A7%E5%BF%A0%E8%A1%9721%E8%99%9F,+1%E6%A8%93,+%E5%8B%83%E6%A0%B9%E5%9C%B0%E6%A1%8C%E9%81%8A%E5%A4%A7%E5%BF%A0%E5%BA%97/data=!4m14!4m13!1m5!1m1!19sChIJS3WaSWAcaTQRHr3itoeC9HE!2m2!1d120.82445799999999!2d24.2580167!1m5!1m1!19sChIJR6jXAqM9aTQR3gU6d5lWmIM!2m2!1d120.65665059999999!2d24.1443265!3e0?entry=gemini&utm_source=gemini&utm_campaign=gem-default", "visual": {"icon": "🚪", "bg": "linear-gradient(135deg, #1e1b4b 0%, #5b21b6 55%, #09090b 100%)", "accent": "#ddd6fe"}}, {"id": "prison_break", "name": "越獄者", "studio": "勃根地桌遊大忠店（謎先生旗下）", "source": "謎先生 × 勃根地", "district": "西區", "difficulty": "easy", "difficultyLabel": "輕度解謎", "style": "fun", "styleLabel": "零恐怖・合作", "priceNum": 499, "priceText": "$499 起/人", "players": "2–6 人", "duration": "60 分鐘", "rating": "4.8 ★", "distanceKm": 35.0, "driveMin": 42, "routeNote": "經國道1號", "address": "台中市西區大忠街21號", "summary": "零恐怖、重度團隊合作的逃獄主題！每個人都有專屬任務，節奏緊湊有趣，非常適合怕黑怕鬼的朋友或團建聚會。", "tags": ["輕度解謎", "零恐怖", "重度合作"], "themeUrl": "https://www.mrmyth.tw/rooms", "bookingUrl": "https://www.mrmyth.tw/rooms", "mapUrl": "https://www.google.com/maps/dir/%E5%8F%B0%E7%81%A3%E8%87%BA%E4%B8%AD%E5%B8%82%E6%9D%B1%E5%8B%A2%E5%8D%80%E5%8C%97%E8%88%88%E9%87%8C%E6%9D%B1%E9%97%9C%E8%B7%AF%E4%B8%83%E6%AE%B5508%E8%99%9F,+1%E6%A8%93,+%E9%BA%A5%E7%95%B6%E5%8B%9E-%E6%9D%B1%E5%8B%A2%E4%B8%AD%E6%AD%A3%E9%A4%90%E5%BB%B3%EF%BC%8D%E8%A8%AD%E6%9C%89%E5%BE%97%E4%BE%86%E9%80%9F/%E5%8F%B0%E7%81%A3%E8%87%BA%E4%B8%AD%E5%B8%82%E8%A5%BF%E5%8D%80%E5%85%AC%E5%BE%B7%E9%87%8C%E5%A4%A7%E5%BF%A0%E8%A1%9721%E8%99%9F,+1%E6%A8%93,+%E5%8B%83%E6%A0%B9%E5%9C%B0%E6%A1%8C%E9%81%8A%E5%A4%A7%E5%BF%A0%E5%BA%97/data=!4m14!4m13!1m5!1m1!19sChIJS3WaSWAcaTQRHr3itoeC9HE!2m2!1d120.82445799999999!2d24.2580167!1m5!1m1!19sChIJR6jXAqM9aTQR3gU6d5lWmIM!2m2!1d120.65665059999999!2d24.1443265!3e0?entry=gemini&utm_source=gemini&utm_campaign=gem-default", "visual": {"icon": "🔓", "bg": "linear-gradient(135deg, #064e3b 0%, #059669 55%, #022c22 100%)", "accent": "#a7f3d0"}}, {"id": "orphan", "name": "孤兒怨", "studio": "勃根地桌遊大忠店（謎先生旗下）", "source": "謎先生 × 勃根地", "district": "西區", "difficulty": "medium", "difficultyLabel": "中度解謎", "style": "mild", "styleLabel": "入門微恐", "priceNum": 450, "priceText": "$450 起/人", "players": "2–6 人", "duration": "70 分鐘", "rating": "4.8 ★", "distanceKm": 35.0, "driveMin": 42, "routeNote": "經國道1號", "address": "台中市西區大忠街21號", "summary": "入門級微恐氣氛加上巧妙的多重機關，70 分鐘價格只要 $450 起，2 人即可成行，CP 值極高。", "tags": ["入門恐怖", "多重機關", "2人成行"], "themeUrl": "https://www.mrmyth.tw/rooms", "bookingUrl": "https://www.mrmyth.tw/rooms", "mapUrl": "https://www.google.com/maps/dir/%E5%8F%B0%E7%81%A3%E8%87%BA%E4%B8%AD%E5%B8%82%E6%9D%B1%E5%8B%A2%E5%8D%80%E5%8C%97%E8%88%88%E9%87%8C%E6%9D%B1%E9%97%9C%E8%B7%AF%E4%B8%83%E6%AE%B5508%E8%99%9F,+1%E6%A8%93,+%E9%BA%A5%E7%95%B6%E5%8B%9E-%E6%9D%B1%E5%8B%A2%E4%B8%AD%E6%AD%A3%E9%A4%90%E5%BB%B3%EF%BC%8D%E8%A8%AD%E6%9C%89%E5%BE%97%E4%BE%86%E9%80%9F/%E5%8F%B0%E7%81%A3%E8%87%BA%E4%B8%AD%E5%B8%82%E8%A5%BF%E5%8D%80%E5%85%AC%E5%BE%B7%E9%87%8C%E5%A4%A7%E5%BF%A0%E8%A1%9721%E8%99%9F,+1%E6%A8%93,+%E5%8B%83%E6%A0%B9%E5%9C%B0%E6%A1%8C%E9%81%8A%E5%A4%A7%E5%BF%A0%E5%BA%97/data=!4m14!4m13!1m5!1m1!19sChIJS3WaSWAcaTQRHr3itoeC9HE!2m2!1d120.82445799999999!2d24.2580167!1m5!1m1!19sChIJR6jXAqM9aTQR3gU6d5lWmIM!2m2!1d120.65665059999999!2d24.1443265!3e0?entry=gemini&utm_source=gemini&utm_campaign=gem-default", "visual": {"icon": "🧸", "bg": "linear-gradient(135deg, #312e81 0%, #4338ca 55%, #1e1b4b 100%)", "accent": "#c7d2fe"}}, {"id": "poop_power", "name": "屎力全開", "studio": "勃根地桌遊大忠店（謎先生旗下）", "source": "謎先生 × 勃根地", "district": "西區", "difficulty": "medium", "difficultyLabel": "中度解謎", "style": "fun", "styleLabel": "零恐怖・爆笑", "priceNum": 450, "priceText": "$450 起/人", "players": "2–6 人", "duration": "70 分鐘", "rating": "4.9 ★", "distanceKm": 35.0, "driveMin": 42, "routeNote": "經國道1號", "address": "台中市西區大忠街21號", "summary": "笑到肚子痛的白爛搞笑主題！完全沒有恐怖元素，機關充滿創意與特殊機制，非常適合想純粹開懷大笑的朋友團。", "tags": ["零恐怖", "白爛搞笑", "創意機關"], "themeUrl": "https://www.mrmyth.tw/rooms", "bookingUrl": "https://www.mrmyth.tw/rooms", "mapUrl": "https://www.google.com/maps/dir/%E5%8F%B0%E7%81%A3%E8%87%BA%E4%B8%AD%E5%B8%82%E6%9D%B1%E5%8B%A2%E5%8D%80%E5%8C%97%E8%88%88%E9%87%8C%E6%9D%B1%E9%97%9C%E8%B7%AF%E4%B8%83%E6%AE%B5508%E8%99%9F,+1%E6%A8%93,+%E9%BA%A5%E7%95%B6%E5%8B%9E-%E6%9D%B1%E5%8B%A2%E4%B8%AD%E6%AD%A3%E9%A4%90%E5%BB%B3%EF%BC%8D%E8%A8%AD%E6%9C%89%E5%BE%97%E4%BE%86%E9%80%9F/%E5%8F%B0%E7%81%A3%E8%87%BA%E4%B8%AD%E5%B8%82%E8%A5%BF%E5%8D%80%E5%85%AC%E5%BE%B7%E9%87%8C%E5%A4%A7%E5%BF%A0%E8%A1%9721%E8%99%9F,+1%E6%A8%93,+%E5%8B%83%E6%A0%B9%E5%9C%B0%E6%A1%8C%E9%81%8A%E5%A4%A7%E5%BF%A0%E5%BA%97/data=!4m14!4m13!1m5!1m1!19sChIJS3WaSWAcaTQRHr3itoeC9HE!2m2!1d120.82445799999999!2d24.2580167!1m5!1m1!19sChIJR6jXAqM9aTQR3gU6d5lWmIM!2m2!1d120.65665059999999!2d24.1443265!3e0?entry=gemini&utm_source=gemini&utm_campaign=gem-default", "visual": {"icon": "🚽", "bg": "linear-gradient(135deg, #b45309 0%, #eab308 55%, #713f12 100%)", "accent": "#fef08a"}}, {"id": "xie_ji", "name": "邪祭", "studio": "密謎情報局", "source": "逃脫吧", "district": "西區", "difficulty": "medium", "difficultyLabel": "中度玩家", "style": "horror", "styleLabel": "劇情恐怖神作", "priceNum": 1100, "priceText": "$1,100 起/人", "players": "4–8 人", "duration": "約 110 分鐘", "rating": "5.0 ★ (2,424)", "distanceKm": 35.1, "driveMin": 42, "routeNote": "經國道1號", "address": "台中市西區臺灣大道二段186號 11樓之5", "summary": "逃脫吧破兩千則評價仍維持 5.0 滿分的台中現象級神作！頂級場景美術與扣人心弦的劇情深度，預算充足絕對必玩。", "tags": ["5.0滿分神作", "場景逼真", "劇情厲害"], "themeUrl": "https://escape.bar/game/25365", "bookingUrl": "https://escape.bar/game/25365", "mapUrl": "https://www.google.com/maps/dir/%E5%8F%B0%E7%81%A3%E8%87%BA%E4%B8%AD%E5%B8%82%E6%9D%B1%E5%8B%A2%E5%8D%80%E5%8C%97%E8%88%88%E9%87%8C%E6%9D%B1%E9%97%9C%E8%B7%AF%E4%B8%83%E6%AE%B5508%E8%99%9F,+1%E6%A8%93,+%E9%BA%A5%E7%95%B6%E5%8B%9E-%E6%9D%B1%E5%8B%A2%E4%B8%AD%E6%AD%A3%E9%A4%90%E5%BB%B3%EF%BC%8D%E8%A8%AD%E6%9C%89%E5%BE%97%E4%BE%86%E9%80%9F/%E5%8F%B0%E7%81%A3%E8%87%BA%E4%B8%AD%E5%B8%82%E8%A5%BF%E5%8D%80%E6%B0%91%E9%BE%8D%E9%87%8C%E8%87%BA%E7%81%A3%E5%A4%A7%E9%81%93%E4%BA%8C%E6%AE%B5186%E8%99%9F,+11%E6%A8%93%E4%B9%8B5,+%E5%AF%86%E8%AC%8E%E6%83%85%E5%A0%B1%E5%B1%80%E3%80%90%E5%AF%86%E5%AE%A4%E9%80%83%E8%84%AB%E2%80%A2%E5%AF%A6%E5%A2%83%E9%AB%94%E9%A9%97%E2%80%A2%E6%B4%BB%E5%8B%95%E4%BC%81%E5%8A%83%E3%80%91/data=!4m14!4m13!1m5!1m1!19sChIJS3WaSWAcaTQRHr3itoeC9HE!2m2!1d120.82445799999999!2d24.2580167!1m5!1m1!19sChIJY8kth8s9aTQRJX-5zHa3aAc!2m2!1d120.66996739999999!2d24.151413299999998!3e0?entry=gemini&utm_source=gemini&utm_campaign=gem-default", "visual": {"icon": "🔥", "bg": "linear-gradient(135deg, #450a0a 0%, #b91c1c 50%, #431407 100%)", "accent": "#fde047"}}, {"id": "wang_sheng_lu", "name": "往生錄", "studio": "逃脫吧精選・沉浸劇場", "source": "逃脫吧", "district": "中區", "difficulty": "medium", "difficultyLabel": "中度玩家", "style": "mild", "styleLabel": "沉浸劇場・換裝", "priceNum": 1750, "priceText": "$1,750 起/人", "players": "6–8 人", "duration": "150 分鐘（含換裝）", "rating": "4.7 ★ (64)", "distanceKm": 32.3, "driveMin": 47, "routeNote": "經國道4號", "address": "台中市中區平等街32號", "summary": "2026 年全新開幕的大型沉浸式劇場！長達 150 分鐘結合換裝、角色扮演與精湛演員互動，帶來電影級的沉浸體驗。", "tags": ["2026新作", "沉浸劇場", "角色扮演換裝"], "themeUrl": "https://escape.bar/game/28018", "bookingUrl": "https://escape.bar/game/28018", "mapUrl": "https://www.google.com/maps/dir/%E5%8F%B0%E7%81%A3%E8%87%BA%E4%B8%AD%E5%B8%82%E6%9D%B1%E5%8B%A2%E5%8D%80%E5%8C%97%E8%88%88%E9%87%8C%E6%9D%B1%E9%97%9C%E8%B7%AF%E4%B8%83%E6%AE%B5508%E8%99%9F,+1%E6%A8%93,+%E9%BA%A5%E7%95%B6%E5%8B%9E-%E6%9D%B1%E5%8B%A2%E4%B8%AD%E6%AD%A3%E9%A4%90%E5%BB%B3%EF%BC%8D%E8%A8%AD%E6%9C%89%E5%BE%97%E4%BE%86%E9%80%9F/%E5%8F%B0%E7%81%A3%E8%87%BA%E4%B8%AD%E5%B8%82%E4%B8%AD%E5%8D%80%E5%85%89%E5%BE%A9%E9%87%8C%E5%B9%B3%E7%AD%89%E8%A1%9732%E8%99%9F/data=!4m14!4m13!1m5!1m1!19sChIJS3WaSWAcaTQRHr3itoeC9HE!2m2!1d120.82445799999999!2d24.2580167!1m5!1m1!19sChIJ14fF5RI9aTQRiqXGoA08MVE!2m2!1d120.679796!2d24.1403189!3e0?entry=gemini&utm_source=gemini&utm_campaign=gem-default", "visual": {"icon": "🎭", "bg": "linear-gradient(135deg, #2e1065 0%, #6d28d9 55%, #0f172a 100%)", "accent": "#ddd6fe"}}, {"id": "dan_sheng", "name": "誕生", "studio": "百室達密室逃脫工作室", "source": "逃脫吧", "district": "大里區", "difficulty": "medium", "difficultyLabel": "中度玩家", "style": "horror", "styleLabel": "大型恐怖", "priceNum": 1200, "priceText": "$1,200 起/人", "players": "4–8 人", "duration": "150 分鐘（含解說）", "rating": "4.9 ★ (622)", "distanceKm": 35.7, "driveMin": 38, "routeNote": "經國道4號轉台74線", "address": "台中市大里區國光路二段500號 11樓之2", "summary": "2026 年超高人氣恐怖大作！長達 2 小時的遊戲本體，緊張刺激程度爆表，從東勢走國道 4 號接台 74 線車程意外地只要約 38 分鐘。", "tags": ["2026人氣大作", "恐怖驚悚", "150分鐘"], "themeUrl": "https://escape.bar/game/26907", "bookingUrl": "https://escape.bar/firm/26898", "mapUrl": "https://www.google.com/maps/dir/%E5%8F%B0%E7%81%A3%E8%87%BA%E4%B8%AD%E5%B8%82%E6%9D%B1%E5%8B%A2%E5%8D%80%E5%8C%97%E8%88%88%E9%87%8C%E6%9D%B1%E9%97%9C%E8%B7%AF%E4%B8%83%E6%AE%B5508%E8%99%9F,+1%E6%A8%93,+%E9%BA%A5%E7%95%B6%E5%8B%9E-%E6%9D%B1%E5%8B%A2%E4%B8%AD%E6%AD%A3%E9%A4%90%E5%BB%B3%EF%BC%8D%E8%A8%AD%E6%9C%89%E5%BE%97%E4%BE%86%E9%80%9F/%E5%8F%B0%E7%81%A3%E8%87%BA%E4%B8%AD%E5%B8%82%E5%A4%A7%E9%87%8C%E5%8D%80%E6%9D%B1%E8%88%88%E9%87%8C%E5%9C%8B%E5%85%89%E8%B7%AF%E4%BA%8C%E6%AE%B5500%E8%99%9F,+11%E6%A8%93%E4%B9%8B%E4%BA%8C,+%E7%99%BE%E5%AE%A4%E9%81%94%E5%AF%86%E5%AE%A4%E9%80%83%E8%84%AB%E5%B7%A5%E4%BD%9C%E5%AE%A4/data=!4m14!4m13!1m5!1m1!19sChIJS3WaSWAcaTQRHr3itoeC9HE!2m2!1d120.82445799999999!2d24.2580167!1m5!1m1!19sChIJBVYXdAA9aTQR5N_h8aj_jTA!2m2!1d120.67983179999999!2d24.1105229!3e0?entry=gemini&utm_source=gemini&utm_campaign=gem-default", "visual": {"icon": "👁️", "bg": "linear-gradient(135deg, #18181b 0%, #991b1b 55%, #450a0a 100%)", "accent": "#fca5a5"}}];
-    const DISTRICT_ORDER = ["太平區", "北區", "北屯區", "西區", "中區", "大里區"];
+    const GAMES = [{"id": "gui_bu_yu", "name": "鬼不語", "studio": "山裏工作室", "source": "逃脫吧", "district": "太平區", "difficulty": "medium", "difficultyLabel": "中度玩家", "style": "horror", "styleLabel": "恐怖驚悚", "hasNpc": true, "priceNum": 1350, "priceText": "$1,350 起/人", "players": "3–6 人", "duration": "依場館公告", "rating": "4.9 ★ (372)", "distanceKm": 29.2, "driveMin": 36, "routeNote": "經國道4號", "address": "台中市太平區中山路四段135號 2樓", "summary": "台中高口碑恐怖驚悚大作，以極度壓迫的氛圍、真人 NPC 互動與緊張刺激的橋段著稱，適合追求高強度恐怖體驗的中度玩家。", "tags": ["真人NPC", "恐怖驚悚", "緊張刺激"], "themeUrl": "https://escape.bar/game/26864", "bookingUrl": "https://escape.bar/game/26864", "mapUrl": "https://www.google.com/maps/dir/%E5%8F%B0%E7%81%A3%E8%87%BA%E4%B8%AD%E5%B8%82%E6%9D%B1%E5%8B%A2%E5%8D%80%E5%8C%97%E8%88%88%E9%87%8C%E6%9D%B1%E9%97%9C%E8%B7%AF%E4%B8%83%E6%AE%B5508%E8%99%9F,+1%E6%A8%93,+%E9%BA%A5%E7%95%B6%E5%8B%9E-%E6%9D%B1%E5%8B%A2%E4%B8%AD%E6%AD%A3%E9%A4%90%E5%BB%B3%EF%BC%8D%E8%A8%AD%E6%9C%89%E5%BE%97%E4%BE%86%E9%80%9F/%E5%8F%B0%E7%81%A3%E8%87%BA%E4%B8%AD%E5%B8%82%E5%A4%AA%E5%B9%B3%E5%8D%80%E6%96%B0%E7%A6%8F%E9%87%8C%E4%B8%AD%E5%B1%B1%E8%B7%AF%E5%9B%9B%E6%AE%B5135%E8%99%9F,+2%E6%A8%93,+%E5%B1%B1%E8%A3%8F%E5%B7%A5%E4%BD%9C%E5%AE%A4/data=!4m14!4m13!1m5!1m1!19sChIJS3WaSWAcaTQRHr3itoeC9HE!2m2!1d120.82445799999999!2d24.2580167!1m5!1m1!19sChIJn2TjbE49aTQR8Op6b8DGBwk!2m2!1d120.7032342!2d24.1480121!3e0?entry=gemini&utm_source=gemini&utm_campaign=gem-default", "visual": {"icon": "🕯️", "bg": "linear-gradient(135deg, #2d0a0a 0%, #7f1d1d 55%, #111827 100%)"}}, {"id": "monlia", "name": "蒙利亞修道院", "studio": "爆謎花密室逃脫工作室", "source": "逃脫吧", "district": "北區", "difficulty": "easy", "difficultyLabel": "新手入門", "style": "horror", "styleLabel": "恐怖驚悚", "hasNpc": false, "priceNum": 666, "priceText": "$666 起/人", "players": "4–8 人", "duration": "約 90 分鐘", "rating": "4.8 ★ (924)", "distanceKm": 29.6, "driveMin": 37, "routeNote": "經國道4號", "address": "台中市北區梅亭東街20號 B1", "summary": "西洋修道院背景的新手友善微恐密室，場景還原度極高，結合單人任務、懸疑氣氛與流暢謎題，是北區極受歡迎的高評價入門首選。", "tags": ["新手入門", "場景逼真", "西洋修道院"], "themeUrl": "https://escape.bar/game/22728", "bookingUrl": "https://escape.bar/firm/22716", "mapUrl": "https://www.google.com/maps/dir/%E5%8F%B0%E7%81%A3%E8%87%BA%E4%B8%AD%E5%B8%82%E6%9D%B1%E5%8B%A2%E5%8D%80%E5%8C%97%E8%88%88%E9%87%8C%E6%9D%B1%E9%97%9C%E8%B7%AF%E4%B8%83%E6%AE%B5508%E8%99%9F,+1%E6%A8%93,+%E9%BA%A5%E7%95%B6%E5%8B%9E-%E6%9D%B1%E5%8B%A2%E4%B8%AD%E6%AD%A3%E9%A4%90%E5%BB%B3%EF%BC%8D%E8%A8%AD%E6%9C%89%E5%BE%97%E4%BE%86%E9%80%9F/%E5%8F%B0%E7%81%A3%E8%87%BA%E4%B8%AD%E5%B8%82%E5%8C%97%E5%8D%80%E9%8C%A6%E7%A5%A5%E9%87%8C%E6%A2%85%E4%BA%AD%E6%9D%B1%E8%A1%9720%E8%99%9F,+B1,+%E7%88%86%E8%AC%8E%E8%8A%B1%E5%AF%86%E5%AE%A4%E9%80%83%E8%84%AB%E5%B7%A5%E4%BD%9C%E5%AE%A4(%E9%A0%90%E7%B4%84%E5%88%B6%EF%BC%89/data=!4m14!4m13!1m5!1m1!19sChIJS3WaSWAcaTQRHr3itoeC9HE!2m2!1d120.82445799999999!2d24.2580167!1m5!1m1!19sChIJj3YLuxk9aTQRypoDfAv-Kt4!2m2!1d120.6936661!2d24.159810699999998!3e0?entry=gemini&utm_source=gemini&utm_campaign=gem-default", "visual": {"icon": "⛪", "bg": "linear-gradient(135deg, #1e1b4b 0%, #4c1d95 55%, #111827 100%)"}}, {"id": "no_daughter", "name": "不存在的女兒", "studio": "Loop 迴圈（健行館）", "source": "Loop 迴圈", "district": "北區", "difficulty": "easy", "difficultyLabel": "新手入門", "style": "mild", "styleLabel": "劇情機關・NPC", "hasNpc": true, "priceNum": 550, "priceText": "約 $550 起/人", "players": "2–6 人", "duration": "90–120 分鐘（遊戲60分）", "rating": "5.0 ★ (新作)", "distanceKm": 29.7, "driveMin": 40, "routeNote": "經國道4號", "address": "台中市北區健行路6號 B1", "summary": "2 人即可開團的健行館新作！劇情豐富、場景逼真並有 NPC 出沒互動，謎題節奏平易近人，適合新手體驗層層反轉的故事線。", "tags": ["真人NPC", "新手入門", "2人可玩"], "themeUrl": "https://loopescape.com/rooms", "bookingUrl": "https://loopescape.com/booking", "mapUrl": "https://www.google.com/maps/dir/%E5%8F%B0%E7%81%A3%E8%87%BA%E4%B8%AD%E5%B8%82%E6%9D%B1%E5%8B%A2%E5%8D%80%E5%8C%97%E8%88%88%E9%87%8C%E6%9D%B1%E9%97%9C%E8%B7%AF%E4%B8%83%E6%AE%B5508%E8%99%9F,+1%E6%A8%93,+%E9%BA%A5%E7%95%B6%E5%8B%9E-%E6%9D%B1%E5%8B%A2%E4%B8%AD%E6%AD%A3%E9%A4%90%E5%BB%B3%EF%BC%8D%E8%A8%AD%E6%9C%89%E5%BE%97%E4%BE%86%E9%80%9F/%E5%8F%B0%E7%81%A3%E8%87%BA%E4%B8%AD%E5%B8%82%E5%8C%97%E5%8D%80%E9%87%91%E9%BE%8D%E9%87%8C%E5%81%A5%E8%A1%8C%E8%B7%AF6%E8%99%9F,+B1,+LOOP%E8%BF%B4%E5%9C%88%E5%AF%86%E5%AE%A4%E9%80%83%E8%84%AB+%E5%81%A5%E8%A1%8C%E9%A4%A8/data=!4m14!4m13!1m5!1m1!19sChIJS3WaSWAcaTQRHr3itoeC9HE!2m2!1d120.82445799999999!2d24.2580167!1m5!1m1!19sChIJTTdKpe89aTQRoYTjJiS9LTo!2m2!1d120.6907837!2d24.1590742!3e0?entry=gemini&utm_source=gemini&utm_campaign=gem-default", "visual": {"icon": "🗝️", "bg": "linear-gradient(135deg, #1e293b 0%, #3b0764 60%, #0f172a 100%)"}}, {"id": "geppetto", "name": "杰佩多先生", "studio": "Loop 迴圈（健行館）", "source": "Loop 迴圈", "district": "北區", "difficulty": "easy", "difficultyLabel": "新手入門", "style": "mild", "styleLabel": "奇幻懸疑", "hasNpc": false, "priceNum": 550, "priceText": "約 $550 起/人", "players": "3–6 人", "duration": "60 分鐘", "rating": "新作上市", "distanceKm": 29.7, "driveMin": 40, "routeNote": "經國道4號", "address": "台中市北區健行路6號 B1", "summary": "以老木匠與人偶傳說為靈感的健行館新主題，結合奇幻工坊場景與懸疑解謎，推薦給想嘗鮮的玩家。", "tags": ["健行館新作", "奇幻懸疑", "3-6人"], "themeUrl": "https://loopescape.com/rooms", "bookingUrl": "https://loopescape.com/booking", "mapUrl": "https://www.google.com/maps/dir/%E5%8F%B0%E7%81%A3%E8%87%BA%E4%B8%AD%E5%B8%82%E6%9D%B1%E5%8B%A2%E5%8D%80%E5%8C%97%E8%88%88%E9%87%8C%E6%9D%B1%E9%97%9C%E8%B7%AF%E4%B8%83%E6%AE%B5508%E8%99%9F,+1%E6%A8%93,+%E9%BA%A5%E7%95%B6%E5%8B%9E-%E6%9D%B1%E5%8B%A2%E4%B8%AD%E6%AD%A3%E9%A4%90%E5%BB%B3%EF%BC%8D%E8%A8%AD%E6%9C%89%E5%BE%97%E4%BE%86%E9%80%9F/%E5%8F%B0%E7%81%A3%E8%87%BA%E4%B8%AD%E5%B8%82%E5%8C%97%E5%8D%80%E9%87%91%E9%BE%8D%E9%87%8C%E5%81%A5%E8%A1%8C%E8%B7%AF6%E8%99%9F,+B1,+LOOP%E8%BF%B4%E5%9C%88%E5%AF%86%E5%AE%A4%E9%80%83%E8%84%AB+%E5%81%A5%E8%A1%8C%E9%A4%A8/data=!4m14!4m13!1m5!1m1!19sChIJS3WaSWAcaTQRHr3itoeC9HE!2m2!1d120.82445799999999!2d24.2580167!1m5!1m1!19sChIJTTdKpe89aTQRoYTjJiS9LTo!2m2!1d120.6907837!2d24.1590742!3e0?entry=gemini&utm_source=gemini&utm_campaign=gem-default", "visual": {"icon": "🎭", "bg": "linear-gradient(135deg, #422006 0%, #78350f 55%, #1c1917 100%)"}}, {"id": "ai_escape", "name": "這是AI做的密室", "studio": "草咩咩 / Loop 健行館", "source": "Loop / 逃脫吧", "district": "北區", "difficulty": "easy", "difficultyLabel": "新手入門", "style": "fun", "styleLabel": "創意趣味", "hasNpc": false, "priceNum": 500, "priceText": "$500 起/人", "players": "2–6 人", "duration": "70 分鐘", "rating": "新手推薦", "distanceKm": 29.7, "driveMin": 40, "routeNote": "經國道4號", "address": "台中市北區健行路6號 B1", "summary": "話題性十足的未來 AI 創意實驗密室，跳脫傳統框架，劇情令人玩味，適合新手體驗非典型解謎。", "tags": ["創意主題", "不恐怖", "新手推薦"], "themeUrl": "https://escape.bar/game/19859", "bookingUrl": "https://loopescape.com/booking", "mapUrl": "https://www.google.com/maps/dir/%E5%8F%B0%E7%81%A3%E8%87%BA%E4%B8%AD%E5%B8%82%E6%9D%B1%E5%8B%A2%E5%8D%80%E5%8C%97%E8%88%88%E9%87%8C%E6%9D%B1%E9%97%9C%E8%B7%AF%E4%B8%83%E6%AE%B5508%E8%99%9F,+1%E6%A8%93,+%E9%BA%A5%E7%95%B6%E5%8B%9E-%E6%9D%B1%E5%8B%A2%E4%B8%AD%E6%AD%A3%E9%A4%90%E5%BB%B3%EF%BC%8D%E8%A8%AD%E6%9C%89%E5%BE%97%E4%BE%86%E9%80%9F/%E5%8F%B0%E7%81%A3%E8%87%BA%E4%B8%AD%E5%B8%82%E5%8C%97%E5%8D%80%E9%87%91%E9%BE%8D%E9%87%8C%E5%81%A5%E8%A1%8C%E8%B7%AF6%E8%99%9F,+B1,+LOOP%E8%BF%B4%E5%9C%88%E5%AF%86%E5%AE%A4%E9%80%83%E8%84%AB+%E5%81%A5%E8%A1%8C%E9%A4%A8/data=!4m14!4m13!1m5!1m1!19sChIJS3WaSWAcaTQRHr3itoeC9HE!2m2!1d120.82445799999999!2d24.2580167!1m5!1m1!19sChIJTTdKpe89aTQRoYTjJiS9LTo!2m2!1d120.6907837!2d24.1590742!3e0?entry=gemini&utm_source=gemini&utm_campaign=gem-default", "visual": {"icon": "🤖", "bg": "linear-gradient(135deg, #064e3b 0%, #0e7490 55%, #0f172a 100%)"}}, {"id": "dreamland", "name": "DREAMLAND 惡夢之地", "studio": "Loop 迴圈（恐怖館）", "source": "Loop 迴圈", "district": "北區", "difficulty": "medium", "difficultyLabel": "中度玩家", "style": "horror", "styleLabel": "大型恐怖・NPC", "hasNpc": true, "priceNum": 1350, "priceText": "$1,350 起/人", "players": "4–10 人", "duration": "約 100 分鐘", "rating": "4.6 ★ (760)", "distanceKm": 30.1, "driveMin": 37, "routeNote": "經國道1號", "address": "台中市北區文心路四段182號 B1之1", "summary": "以廢棄遊樂園為題的旗艦級大型恐怖密室，超大實景空間結合 NPC 出沒與強烈驚嚇橋段，適合人數較多且膽量充足的隊伍。", "tags": ["真人NPC", "廢棄遊樂園", "超大空間"], "themeUrl": "https://loopescape.com/rooms", "bookingUrl": "https://loopescape.com/booking", "mapUrl": "https://www.google.com/maps/dir/%E5%8F%B0%E7%81%A3%E8%87%BA%E4%B8%AD%E5%B8%82%E6%9D%B1%E5%8B%A2%E5%8D%80%E5%8C%97%E8%88%88%E9%87%8C%E6%9D%B1%E9%97%9C%E8%B7%AF%E4%B8%83%E6%AE%B5508%E8%99%9F,+1%E6%A8%93,+%E9%BA%A5%E7%95%B6%E5%8B%9E-%E6%9D%B1%E5%8B%A2%E4%B8%AD%E6%AD%A3%E9%A4%90%E5%BB%B3%EF%BC%8D%E8%A8%AD%E6%9C%89%E5%BE%97%E4%BE%86%E9%80%9F/%E5%8F%B0%E7%81%A3%E8%87%BA%E4%B8%AD%E5%B8%82%E5%8C%97%E5%8D%80%E8%B3%B4%E6%97%BA%E9%87%8C%E6%96%87%E5%BF%83%E8%B7%AF%E5%9B%9B%E6%AE%B5182%E8%99%9F,+B1%E4%B9%8B1,+loop%E8%BF%B4%E5%9C%88%E5%AF%86%E5%AE%A4%E9%80%83%E8%84%AB+%E6%81%90%E6%80%96%E9%A4%A8(%E9%99%BD%E4%BF%A1%E9%8A%80%E8%A1%8C%E9%9A%94%E5%A3%81)/data=!4m14!4m13!1m5!1m1!19sChIJS3WaSWAcaTQRHr3itoeC9HE!2m2!1d120.82445799999999!2d24.2580167!1m5!1m1!19sChIJgePVducXaTQRJeuzxy_tJis!2m2!1d120.67433849999999!2d24.173682499999998!3e0?entry=gemini&utm_source=gemini&utm_campaign=gem-default", "visual": {"icon": "🎡", "bg": "linear-gradient(135deg, #450a0a 0%, #991b1b 50%, #18181b 100%)"}}, {"id": "mei_wang_miao", "name": "魅妄廟", "studio": "Loop 迴圈（恐怖館）", "source": "Loop 迴圈", "district": "北區", "difficulty": "easy", "difficultyLabel": "新手入門", "style": "horror", "styleLabel": "民俗恐怖・NPC", "hasNpc": true, "priceNum": 1550, "priceText": "$1,550 起/人", "players": "6–10 人", "duration": "約 120 分鐘", "rating": "4.8 ★ (668)", "distanceKm": 30.1, "driveMin": 37, "routeNote": "經國道1號", "address": "台中市北區文心路四段182號 B1之1", "summary": "Loop 迴圈頂級台灣陰廟大製作，真人 NPC 出沒搭配逼真古廟實景與重重機關，謎題對新手友善，適合 6 人以上揪團朝聖。", "tags": ["真人NPC", "新手入門", "台灣陰廟"], "themeUrl": "https://loopescape.com/rooms", "bookingUrl": "https://loopescape.com/booking", "mapUrl": "https://www.google.com/maps/dir/%E5%8F%B0%E7%81%A3%E8%87%BA%E4%B8%AD%E5%B8%82%E6%9D%B1%E5%8B%A2%E5%8D%80%E5%8C%97%E8%88%88%E9%87%8C%E6%9D%B1%E9%97%9C%E8%B7%AF%E4%B8%83%E6%AE%B5508%E8%99%9F,+1%E6%A8%93,+%E9%BA%A5%E7%95%B6%E5%8B%9E-%E6%9D%B1%E5%8B%A2%E4%B8%AD%E6%AD%A3%E9%A4%90%E5%BB%B3%EF%BC%8D%E8%A8%AD%E6%9C%89%E5%BE%97%E4%BE%86%E9%80%9F/%E5%8F%B0%E7%81%A3%E8%87%BA%E4%B8%AD%E5%B8%82%E5%8C%97%E5%8D%80%E8%B3%B4%E6%97%BA%E9%87%8C%E6%96%87%E5%BF%83%E8%B7%AF%E5%9B%9B%E6%AE%B5182%E8%99%9F,+B1%E4%B9%8B1,+loop%E8%BF%B4%E5%9C%88%E5%AF%86%E5%AE%A4%E9%80%83%E8%84%AB+%E6%81%90%E6%80%96%E9%A4%A8(%E9%99%BD%E4%BF%A1%E9%8A%80%E8%A1%8C%E9%9A%94%E5%A3%81)/data=!4m14!4m13!1m5!1m1!19sChIJS3WaSWAcaTQRHr3itoeC9HE!2m2!1d120.82445799999999!2d24.2580167!1m5!1m1!19sChIJgePVducXaTQRJeuzxy_tJis!2m2!1d120.67433849999999!2d24.173682499999998!3e0?entry=gemini&utm_source=gemini&utm_campaign=gem-default", "visual": {"icon": "🏮", "bg": "linear-gradient(135deg, #431407 0%, #9a3412 50%, #1c1917 100%)"}}, {"id": "apocalypse", "name": "末日浩劫", "studio": "AngeLost 真人實境密室", "source": "逃脫吧", "district": "北區", "difficulty": "medium", "difficultyLabel": "中度玩家", "style": "fun", "styleLabel": "團隊合作", "hasNpc": false, "priceNum": 650, "priceText": "$650 起/人", "players": "4–8 人", "duration": "約 90 分鐘", "rating": "4.5 ★ (323)", "distanceKm": 31.6, "driveMin": 45, "routeNote": "經國道4號", "address": "台中市北區中清路一段100號 B棟14樓", "summary": "強調團隊分工與互動操作的末日求生主題，非純恐怖路線，適合喜歡動腦解謎與夥伴並肩作戰的團體。", "tags": ["團隊合作", "互動操作", "末日求生"], "themeUrl": "https://escape.bar/game/24495", "bookingUrl": "https://escape.bar/game/24495", "mapUrl": "https://www.google.com/maps/dir/%E5%8F%B0%E7%81%A3%E8%87%BA%E4%B8%AD%E5%B8%82%E6%9D%B1%E5%8B%A2%E5%8D%80%E5%8C%97%E8%88%88%E9%87%8C%E6%9D%B1%E9%97%9C%E8%B7%AF%E4%B8%83%E6%AE%B5508%E8%99%9F,+1%E6%A8%93,+%E9%BA%A5%E7%95%B6%E5%8B%9E-%E6%9D%B1%E5%8B%A2%E4%B8%AD%E6%AD%A3%E9%A4%90%E5%BB%B3%EF%BC%8D%E8%A8%AD%E6%9C%89%E5%BE%97%E4%BE%86%E9%80%9F/%E5%8F%B0%E7%81%A3%E8%87%BA%E4%B8%AD%E5%B8%82%E5%8C%97%E5%8D%80%E4%B8%AD%E6%B8%85%E8%B7%AF%E4%B8%80%E6%AE%B5100%E8%99%9F,+%E4%B9%8B%E4%B8%80,+B%E6%A3%9F14%E6%A8%93,+AngeLost%E7%9C%9F%E4%BA%BA%E5%AF%A6%E5%A2%83%E5%AF%86%E5%AE%A4/data=!4m14!4m13!1m5!1m1!19sChIJS3WaSWAcaTQRHr3itoeC9HE!2m2!1d120.82445799999999!2d24.2580167!1m5!1m1!19sChIJW3J730A9aTQR8X5EKNEZR0M!2m2!1d120.677503!2d24.1536483!3e0?entry=gemini&utm_source=gemini&utm_campaign=gem-default", "visual": {"icon": "☢️", "bg": "linear-gradient(135deg, #1e293b 0%, #0369a1 55%, #0f172a 100%)"}}, {"id": "tou_qi", "name": "頭七", "studio": "Loop 迴圈（旗艦館）", "source": "Loop 迴圈", "district": "北屯區", "difficulty": "easy", "difficultyLabel": "新手入門", "style": "mild", "styleLabel": "台式微恐", "hasNpc": false, "priceNum": 430, "priceText": "平日 $430起 / 假日 $500起", "players": "2–6 人", "duration": "60 分鐘", "rating": "4.6 ★ (637)", "distanceKm": 29.9, "driveMin": 37, "routeNote": "經國道1號", "address": "台中市北屯區文心路四段188號 1樓", "summary": "Loop 迴圈最受歡迎的台灣民俗微恐主題之一，場景貼近生活、氣氛營造到位但不過度驚嚇，價格親民且 2 人就能玩。", "tags": ["新手入門", "台灣民俗", "高CP值"], "themeUrl": "https://loopescape.com/rooms", "bookingUrl": "https://loopescape.com/booking", "mapUrl": "https://www.google.com/maps/dir/%E5%8F%B0%E7%81%A3%E8%87%BA%E4%B8%AD%E5%B8%82%E6%9D%B1%E5%8B%A2%E5%8D%80%E5%8C%97%E8%88%88%E9%87%8C%E6%9D%B1%E9%97%9C%E8%B7%AF%E4%B8%83%E6%AE%B5508%E8%99%9F,+1%E6%A8%93,+%E9%BA%A5%E7%95%B6%E5%8B%9E-%E6%9D%B1%E5%8B%A2%E4%B8%AD%E6%AD%A3%E9%A4%90%E5%BB%B3%EF%BC%8D%E8%A8%AD%E6%9C%89%E5%BE%97%E4%BE%86%E9%80%9F/%E5%8F%B0%E7%81%A3%E8%87%BA%E4%B8%AD%E5%B8%82%E5%8C%97%E5%B1%AF%E5%8D%80%E8%B3%B4%E6%97%BA%E9%87%8C%E6%96%87%E5%BF%83%E8%B7%AF%E5%9B%9B%E6%AE%B5188%E8%99%9F,+loop%E8%BF%B4%E5%9C%88%E5%AF%86%E5%AE%A4%E9%80%83%E8%84%AB%E6%97%97%E8%89%A6%E5%BA%97/data=!4m14!4m13!1m5!1m1!19sChIJS3WaSWAcaTQRHr3itoeC9HE!2m2!1d120.82445799999999!2d24.2580167!1m5!1m1!19sChIJyeAVdOYXaTQRpW0kWR3NW4I!2m2!1d120.6749322!2d24.173502499999998!3e0?entry=gemini&utm_source=gemini&utm_campaign=gem-default", "visual": {"icon": "🪔", "bg": "linear-gradient(135deg, #27272a 0%, #581c87 55%, #09090b 100%)"}}, {"id": "ling_zhen_yin", "name": "靈震陰", "studio": "Loop 迴圈（旗艦館）", "source": "Loop 迴圈", "district": "北屯區", "difficulty": "easy", "difficultyLabel": "新手入門", "style": "horror", "styleLabel": "恐怖驚悚", "hasNpc": false, "priceNum": 550, "priceText": "平日 $550起 / 假日 $650起", "players": "3–8 人", "duration": "60 分鐘", "rating": "4.6 ★ (529)", "distanceKm": 29.9, "driveMin": 37, "routeNote": "經國道1號", "address": "台中市北屯區文心路四段188號 1樓", "summary": "東方殭屍與道士題材的緊張刺激密室，謎題不刁鑽但節奏緊湊，特別適合喜歡港片殭屍元素的朋友組隊挑戰。", "tags": ["新手入門", "東方殭屍", "緊張刺激"], "themeUrl": "https://loopescape.com/rooms", "bookingUrl": "https://loopescape.com/booking", "mapUrl": "https://www.google.com/maps/dir/%E5%8F%B0%E7%81%A3%E8%87%BA%E4%B8%AD%E5%B8%82%E6%9D%B1%E5%8B%A2%E5%8D%80%E5%8C%97%E8%88%88%E9%87%8C%E6%9D%B1%E9%97%9C%E8%B7%AF%E4%B8%83%E6%AE%B5508%E8%99%9F,+1%E6%A8%93,+%E9%BA%A5%E7%95%B6%E5%8B%9E-%E6%9D%B1%E5%8B%A2%E4%B8%AD%E6%AD%A3%E9%A4%90%E5%BB%B3%EF%BC%8D%E8%A8%AD%E6%9C%89%E5%BE%97%E4%BE%86%E9%80%9F/%E5%8F%B0%E7%81%A3%E8%87%BA%E4%B8%AD%E5%B8%82%E5%8C%97%E5%B1%AF%E5%8D%80%E8%B3%B4%E6%97%BA%E9%87%8C%E6%96%87%E5%BF%83%E8%B7%AF%E5%9B%9B%E6%AE%B5188%E8%99%9F,+loop%E8%BF%B4%E5%9C%88%E5%AF%86%E5%AE%A4%E9%80%83%E8%84%AB%E6%97%97%E8%89%A6%E5%BA%97/data=!4m14!4m13!1m5!1m1!19sChIJS3WaSWAcaTQRHr3itoeC9HE!2m2!1d120.82445799999999!2d24.2580167!1m5!1m1!19sChIJyeAVdOYXaTQRpW0kWR3NW4I!2m2!1d120.6749322!2d24.173502499999998!3e0?entry=gemini&utm_source=gemini&utm_campaign=gem-default", "visual": {"icon": "📜", "bg": "linear-gradient(135deg, #3f0d12 0%, #881337 55%, #111827 100%)"}}, {"id": "xia_shui_dao", "name": "嚇水道", "studio": "Loop 迴圈（旗艦館）", "source": "Loop 迴圈", "district": "北屯區", "difficulty": "easy", "difficultyLabel": "新手入門", "style": "horror", "styleLabel": "恐怖驚悚", "hasNpc": false, "priceNum": 380, "priceText": "平日 $380起 / 假日 $450起", "players": "2–6 人", "duration": "60 分鐘", "rating": "4.3 ★ (636)", "distanceKm": 29.9, "driveMin": 37, "routeNote": "經國道1號", "address": "台中市北屯區文心路四段188號 1樓", "summary": "以幽暗下水道與小丑傳說打造的入門級恐怖密室，票價超親民，適合想花小錢體驗尖叫快感的新手。", "tags": ["新手入門", "下水道驚悚", "超平價"], "themeUrl": "https://loopescape.com/rooms", "bookingUrl": "https://loopescape.com/booking", "mapUrl": "https://www.google.com/maps/dir/%E5%8F%B0%E7%81%A3%E8%87%BA%E4%B8%AD%E5%B8%82%E6%9D%B1%E5%8B%A2%E5%8D%80%E5%8C%97%E8%88%88%E9%87%8C%E6%9D%B1%E9%97%9C%E8%B7%AF%E4%B8%83%E6%AE%B5508%E8%99%9F,+1%E6%A8%93,+%E9%BA%A5%E7%95%B6%E5%8B%9E-%E6%9D%B1%E5%8B%A2%E4%B8%AD%E6%AD%A3%E9%A4%90%E5%BB%B3%EF%BC%8D%E8%A8%AD%E6%9C%89%E5%BE%97%E4%BE%86%E9%80%9F/%E5%8F%B0%E7%81%A3%E8%87%BA%E4%B8%AD%E5%B8%82%E5%8C%97%E5%B1%AF%E5%8D%80%E8%B3%B4%E6%97%BA%E9%87%8C%E6%96%87%E5%BF%83%E8%B7%AF%E5%9B%9B%E6%AE%B5188%E8%99%9F,+loop%E8%BF%B4%E5%9C%88%E5%AF%86%E5%AE%A4%E9%80%83%E8%84%AB%E6%97%97%E8%89%A6%E5%BA%97/data=!4m14!4m13!1m5!1m1!19sChIJS3WaSWAcaTQRHr3itoeC9HE!2m2!1d120.82445799999999!2d24.2580167!1m5!1m1!19sChIJyeAVdOYXaTQRpW0kWR3NW4I!2m2!1d120.6749322!2d24.173502499999998!3e0?entry=gemini&utm_source=gemini&utm_campaign=gem-default", "visual": {"icon": "🎈", "bg": "linear-gradient(135deg, #18181b 0%, #991b1b 60%, #09090b 100%)"}}, {"id": "umbrella", "name": "傘", "studio": "Loop 迴圈（旗艦館）", "source": "Loop 迴圈", "district": "北屯區", "difficulty": "easy", "difficultyLabel": "新手入門", "style": "horror", "styleLabel": "恐怖驚悚", "hasNpc": false, "priceNum": 450, "priceText": "約 $450 起/人", "players": "2–6 人", "duration": "60 分鐘", "rating": "4.1 ★ (680)", "distanceKm": 29.9, "driveMin": 37, "routeNote": "經國道1號", "address": "台中市北屯區文心路四段188號 1樓", "summary": "「在室內撐傘會招來什麼？」圍繞台灣民間禁忌展開的驚悚密室，題目難度適中但刺激感十足。", "tags": ["新手入門", "民間禁忌", "2-6人"], "themeUrl": "https://loopescape.com/rooms", "bookingUrl": "https://loopescape.com/booking", "mapUrl": "https://www.google.com/maps/dir/%E5%8F%B0%E7%81%A3%E8%87%BA%E4%B8%AD%E5%B8%82%E6%9D%B1%E5%8B%A2%E5%8D%80%E5%8C%97%E8%88%88%E9%87%8C%E6%9D%B1%E9%97%9C%E8%B7%AF%E4%B8%83%E6%AE%B5508%E8%99%9F,+1%E6%A8%93,+%E9%BA%A5%E7%95%B6%E5%8B%9E-%E6%9D%B1%E5%8B%A2%E4%B8%AD%E6%AD%A3%E9%A4%90%E5%BB%B3%EF%BC%8D%E8%A8%AD%E6%9C%89%E5%BE%97%E4%BE%86%E9%80%9F/%E5%8F%B0%E7%81%A3%E8%87%BA%E4%B8%AD%E5%B8%82%E5%8C%97%E5%B1%AF%E5%8D%80%E8%B3%B4%E6%97%BA%E9%87%8C%E6%96%87%E5%BF%83%E8%B7%AF%E5%9B%9B%E6%AE%B5188%E8%99%9F,+loop%E8%BF%B4%E5%9C%88%E5%AF%86%E5%AE%A4%E9%80%83%E8%84%AB%E6%97%97%E8%89%A6%E5%BA%97/data=!4m14!4m13!1m5!1m1!19sChIJS3WaSWAcaTQRHr3itoeC9HE!2m2!1d120.82445799999999!2d24.2580167!1m5!1m1!19sChIJyeAVdOYXaTQRpW0kWR3NW4I!2m2!1d120.6749322!2d24.173502499999998!3e0?entry=gemini&utm_source=gemini&utm_campaign=gem-default", "visual": {"icon": "☂️", "bg": "linear-gradient(135deg, #1f2937 0%, #7f1d1d 55%, #09090b 100%)"}}, {"id": "toy_night", "name": "玩具驚魂夜", "studio": "Loop 迴圈（旗艦館）", "source": "Loop 迴圈", "district": "北屯區", "difficulty": "easy", "difficultyLabel": "新手入門", "style": "fun", "styleLabel": "輕鬆歡樂", "hasNpc": false, "priceNum": 450, "priceText": "約 $400–$500/人", "players": "4–12 人", "duration": "60 分鐘", "rating": "4.1 ★ (467)", "distanceKm": 29.9, "driveMin": 37, "routeNote": "經國道1號", "address": "台中市北屯區文心路四段188號 1樓", "summary": "別被名字騙了！這是 Loop 旗艦館少數不恐怖的輕鬆歡樂主題，支援多達 12 人同樂，非常適合大家庭或公司團體。", "tags": ["新手入門", "不恐怖", "最多12人"], "themeUrl": "https://loopescape.com/rooms", "bookingUrl": "https://loopescape.com/booking", "mapUrl": "https://www.google.com/maps/dir/%E5%8F%B0%E7%81%A3%E8%87%BA%E4%B8%AD%E5%B8%82%E6%9D%B1%E5%8B%A2%E5%8D%80%E5%8C%97%E8%88%88%E9%87%8C%E6%9D%B1%E9%97%9C%E8%B7%AF%E4%B8%83%E6%AE%B5508%E8%99%9F,+1%E6%A8%93,+%E9%BA%A5%E7%95%B6%E5%8B%9E-%E6%9D%B1%E5%8B%A2%E4%B8%AD%E6%AD%A3%E9%A4%90%E5%BB%B3%EF%BC%8D%E8%A8%AD%E6%9C%89%E5%BE%97%E4%BE%86%E9%80%9F/%E5%8F%B0%E7%81%A3%E8%87%BA%E4%B8%AD%E5%B8%82%E5%8C%97%E5%B1%AF%E5%8D%80%E8%B3%B4%E6%97%BA%E9%87%8C%E6%96%87%E5%BF%83%E8%B7%AF%E5%9B%9B%E6%AE%B5188%E8%99%9F,+loop%E8%BF%B4%E5%9C%88%E5%AF%86%E5%AE%A4%E9%80%83%E8%84%AB%E6%97%97%E8%89%A6%E5%BA%97/data=!4m14!4m13!1m5!1m1!19sChIJS3WaSWAcaTQRHr3itoeC9HE!2m2!1d120.82445799999999!2d24.2580167!1m5!1m1!19sChIJyeAVdOYXaTQRpW0kWR3NW4I!2m2!1d120.6749322!2d24.173502499999998!3e0?entry=gemini&utm_source=gemini&utm_campaign=gem-default", "visual": {"icon": "🧸", "bg": "linear-gradient(135deg, #065f46 0%, #0d9488 55%, #134e4a 100%)"}}, {"id": "huizhen_school", "name": "惠貞女子高校", "studio": "Loop 迴圈（旗艦館）", "source": "Loop 迴圈", "district": "北屯區", "difficulty": "medium", "difficultyLabel": "中度玩家", "style": "horror", "styleLabel": "校園恐怖・神出鬼沒NPC", "hasNpc": true, "priceNum": 600, "priceText": "$600 起/人", "players": "4–12 人", "duration": "90 分鐘", "rating": "4.6 ★ (1,210)", "distanceKm": 29.9, "driveMin": 37, "routeNote": "經國道1號", "address": "台中市北屯區文心路四段188號 1樓", "summary": "Loop 迴圈評價數破千的經典廢棄校園大作！逼真教室場景、陳舊校舍氣味加上神出鬼沒的真人 NPC，謎題不會太難，適合喜歡恐怖校園故事的玩家。", "tags": ["真人NPC", "千人好評", "廢棄校園", "場景逼真"], "themeUrl": "https://loopescape.com/rooms", "bookingUrl": "https://loopescape.com/booking", "mapUrl": "https://www.google.com/maps/dir/%E5%8F%B0%E7%81%A3%E8%87%BA%E4%B8%AD%E5%B8%82%E6%9D%B1%E5%8B%A2%E5%8D%80%E5%8C%97%E8%88%88%E9%87%8C%E6%9D%B1%E9%97%9C%E8%B7%AF%E4%B8%83%E6%AE%B5508%E8%99%9F,+1%E6%A8%93,+%E9%BA%A5%E7%95%B6%E5%8B%9E-%E6%9D%B1%E5%8B%A2%E4%B8%AD%E6%AD%A3%E9%A4%90%E5%BB%B3%EF%BC%8D%E8%A8%AD%E6%9C%89%E5%BE%97%E4%BE%86%E9%80%9F/%E5%8F%B0%E7%81%A3%E8%87%BA%E4%B8%AD%E5%B8%82%E5%8C%97%E5%B1%AF%E5%8D%80%E8%B3%B4%E6%97%BA%E9%87%8C%E6%96%87%E5%BF%83%E8%B7%AF%E5%9B%9B%E6%AE%B5188%E8%99%9F,+loop%E8%BF%B4%E5%9C%88%E5%AF%86%E5%AE%A4%E9%80%83%E8%84%AB%E6%97%97%E8%89%A6%E5%BA%97/data=!4m14!4m13!1m5!1m1!19sChIJS3WaSWAcaTQRHr3itoeC9HE!2m2!1d120.82445799999999!2d24.2580167!1m5!1m1!19sChIJyeAVdOYXaTQRpW0kWR3NW4I!2m2!1d120.6749322!2d24.173502499999998!3e0?entry=gemini&utm_source=gemini&utm_campaign=gem-default", "visual": {"icon": "🏫", "bg": "linear-gradient(135deg, #1e1b4b 0%, #7f1d1d 55%, #09090b 100%)"}}, {"id": "e_yun", "name": "厄孕", "studio": "Loop 迴圈（文心本館）", "source": "Loop 迴圈", "district": "北屯區", "difficulty": "easy", "difficultyLabel": "新手入門", "style": "horror", "styleLabel": "民俗恐怖", "hasNpc": false, "priceNum": 550, "priceText": "約 $550 起/人", "players": "2–6 人", "duration": "60 分鐘", "rating": "4.7 ★ (156)", "distanceKm": 31.2, "driveMin": 37, "routeNote": "經國道1號", "address": "台中市北屯區文心路四段81號 17樓", "summary": "文心本館評價最高的新手恐怖主題，以台灣民宅與小廟求子為背景，氛圍細膩逼真、解謎順暢不卡關，2 人即可成團。", "tags": ["新手入門", "台灣民宅小廟", "高評價"], "themeUrl": "https://loopescape.com/rooms", "bookingUrl": "https://loopescape.com/booking", "mapUrl": "https://www.google.com/maps/dir/%E5%8F%B0%E7%81%A3%E8%87%BA%E4%B8%AD%E5%B8%82%E6%9D%B1%E5%8B%A2%E5%8D%80%E5%8C%97%E8%88%88%E9%87%8C%E6%9D%B1%E9%97%9C%E8%B7%AF%E4%B8%83%E6%AE%B5508%E8%99%9F,+1%E6%A8%93,+%E9%BA%A5%E7%95%B6%E5%8B%9E-%E6%9D%B1%E5%8B%A2%E4%B8%AD%E6%AD%A3%E9%A4%90%E5%BB%B3%EF%BC%8D%E8%A8%AD%E6%9C%89%E5%BE%97%E4%BE%86%E9%80%9F/%E5%8F%B0%E7%81%A3%E8%87%BA%E4%B8%AD%E5%B8%82%E5%8C%97%E5%B1%AF%E5%8D%80%E6%B0%B4%E6%B9%B3%E9%87%8C%E6%96%87%E5%BF%83%E8%B7%AF%E5%9B%9B%E6%AE%B581%E8%99%9F,+17+%E6%A8%93+%E8%8F%AF%E5%8D%97+%E9%8A%80%E8%A1%8C+%E6%A8%93+%E4%B8%8A,+LOOP%E8%BF%B4%E5%9C%88%E5%AF%86%E5%AE%A4%E9%80%83%E8%84%AB+%E6%96%87%E5%BF%83%E6%9C%AC%E9%A4%A8/data=!4m14!4m13!1m5!1m1!19sChIJS3WaSWAcaTQRHr3itoeC9HE!2m2!1d120.82445799999999!2d24.2580167!1m5!1m1!19sChIJwW4Ek9EXaTQRlyz4-N9Usvg!2m2!1d120.67267989999999!2d24.174223599999998!3e0?entry=gemini&utm_source=gemini&utm_campaign=gem-default", "visual": {"icon": "⛩️", "bg": "linear-gradient(135deg, #450a0a 0%, #7c2d12 55%, #111827 100%)"}}, {"id": "survivor", "name": "倖存者", "studio": "Loop 迴圈（文心本館）", "source": "Loop 迴圈", "district": "北屯區", "difficulty": "easy", "difficultyLabel": "新手入門", "style": "fun", "styleLabel": "全機關互動", "hasNpc": false, "priceNum": 400, "priceText": "平日 $400 / 假日 $500", "players": "4–10 人", "duration": "60 分鐘", "rating": "3.9 ★ (334)", "distanceKm": 31.2, "driveMin": 37, "routeNote": "經國道1號", "address": "台中市北屯區文心路四段81號 17樓", "summary": "空難求生題材的全機關密室，完全不恐怖、著重動手操作與團隊配合，適合初次接觸密室逃脫的新手團體。", "tags": ["新手入門", "不恐怖", "機關重重"], "themeUrl": "https://loopescape.com/rooms", "bookingUrl": "https://loopescape.com/booking", "mapUrl": "https://www.google.com/maps/dir/%E5%8F%B0%E7%81%A3%E8%87%BA%E4%B8%AD%E5%B8%82%E6%9D%B1%E5%8B%A2%E5%8D%80%E5%8C%97%E8%88%88%E9%87%8C%E6%9D%B1%E9%97%9C%E8%B7%AF%E4%B8%83%E6%AE%B5508%E8%99%9F,+1%E6%A8%93,+%E9%BA%A5%E7%95%B6%E5%8B%9E-%E6%9D%B1%E5%8B%A2%E4%B8%AD%E6%AD%A3%E9%A4%90%E5%BB%B3%EF%BC%8D%E8%A8%AD%E6%9C%89%E5%BE%97%E4%BE%86%E9%80%9F/%E5%8F%B0%E7%81%A3%E8%87%BA%E4%B8%AD%E5%B8%82%E5%8C%97%E5%B1%AF%E5%8D%80%E6%B0%B4%E6%B9%B3%E9%87%8C%E6%96%87%E5%BF%83%E8%B7%AF%E5%9B%9B%E6%AE%B581%E8%99%9F,+17+%E6%A8%93+%E8%8F%AF%E5%8D%97+%E9%8A%80%E8%A1%8C+%E6%A8%93+%E4%B8%8A,+LOOP%E8%BF%B4%E5%9C%88%E5%AF%86%E5%AE%A4%E9%80%83%E8%84%AB+%E6%96%87%E5%BF%83%E6%9C%AC%E9%A4%A8/data=!4m14!4m13!1m5!1m1!19sChIJS3WaSWAcaTQRHr3itoeC9HE!2m2!1d120.82445799999999!2d24.2580167!1m5!1m1!19sChIJwW4Ek9EXaTQRlyz4-N9Usvg!2m2!1d120.67267989999999!2d24.174223599999998!3e0?entry=gemini&utm_source=gemini&utm_campaign=gem-default", "visual": {"icon": "✈️", "bg": "linear-gradient(135deg, #0c4a6e 0%, #0284c7 55%, #0f172a 100%)"}}, {"id": "twins", "name": "雙子的懺悔", "studio": "Loop 迴圈（文心本館）", "source": "Loop 迴圈", "district": "北屯區", "difficulty": "easy", "difficultyLabel": "新手入門", "style": "fun", "styleLabel": "輕鬆邏輯", "hasNpc": false, "priceNum": 400, "priceText": "約 $400–$500/人", "players": "2–6 人", "duration": "60 分鐘", "rating": "3.7 ★ (312)", "distanceKm": 31.2, "driveMin": 37, "routeNote": "經國道1號", "address": "台中市北屯區文心路四段81號 17樓", "summary": "希臘風格的輕鬆邏輯解謎密室，零恐怖元素且 2 人即可成行，適合想純粹享受推理樂趣的新手。", "tags": ["新手入門", "不恐怖", "謎題邏輯"], "themeUrl": "https://loopescape.com/rooms", "bookingUrl": "https://loopescape.com/booking", "mapUrl": "https://www.google.com/maps/dir/%E5%8F%B0%E7%81%A3%E8%87%BA%E4%B8%AD%E5%B8%82%E6%9D%B1%E5%8B%A2%E5%8D%80%E5%8C%97%E8%88%88%E9%87%8C%E6%9D%B1%E9%97%9C%E8%B7%AF%E4%B8%83%E6%AE%B5508%E8%99%9F,+1%E6%A8%93,+%E9%BA%A5%E7%95%B6%E5%8B%9E-%E6%9D%B1%E5%8B%A2%E4%B8%AD%E6%AD%A3%E9%A4%90%E5%BB%B3%EF%BC%8D%E8%A8%AD%E6%9C%89%E5%BE%97%E4%BE%86%E9%80%9F/%E5%8F%B0%E7%81%A3%E8%87%BA%E4%B8%AD%E5%B8%82%E5%8C%97%E5%B1%AF%E5%8D%80%E6%B0%B4%E6%B9%B3%E9%87%8C%E6%96%87%E5%BF%83%E8%B7%AF%E5%9B%9B%E6%AE%B581%E8%99%9F,+17+%E6%A8%93+%E8%8F%AF%E5%8D%97+%E9%8A%80%E8%A1%8C+%E6%A8%93+%E4%B8%8A,+LOOP%E8%BF%B4%E5%9C%88%E5%AF%86%E5%AE%A4%E9%80%83%E8%84%AB+%E6%96%87%E5%BF%83%E6%9C%AC%E9%A4%A8/data=!4m14!4m13!1m5!1m1!19sChIJS3WaSWAcaTQRHr3itoeC9HE!2m2!1d120.82445799999999!2d24.2580167!1m5!1m1!19sChIJwW4Ek9EXaTQRlyz4-N9Usvg!2m2!1d120.67267989999999!2d24.174223599999998!3e0?entry=gemini&utm_source=gemini&utm_campaign=gem-default", "visual": {"icon": "🏛️", "bg": "linear-gradient(135deg, #1e3a8a 0%, #3b82f6 55%, #172554 100%)"}}, {"id": "yu_mou", "name": "獄謀", "studio": "Loop 迴圈（文心本館）", "source": "Loop 迴圈", "district": "北屯區", "difficulty": "medium", "difficultyLabel": "中度玩家", "style": "fun", "styleLabel": "團隊越獄", "hasNpc": false, "priceNum": 450, "priceText": "約 $450–$550/人", "players": "4–12 人", "duration": "60 分鐘", "rating": "3.8 ★ (419)", "distanceKm": 31.2, "driveMin": 37, "routeNote": "經國道1號", "address": "台中市北屯區文心路四段81號 17樓", "summary": "經典監禁逃脫密室，考驗團隊溝通與邏輯推理，無恐怖元素，適合中大型團體一起腦力激盪。", "tags": ["中度玩家", "不恐怖", "監禁逃脫"], "themeUrl": "https://loopescape.com/rooms", "bookingUrl": "https://loopescape.com/booking", "mapUrl": "https://www.google.com/maps/dir/%E5%8F%B0%E7%81%A3%E8%87%BA%E4%B8%AD%E5%B8%82%E6%9D%B1%E5%8B%A2%E5%8D%80%E5%8C%97%E8%88%88%E9%87%8C%E6%9D%B1%E9%97%9C%E8%B7%AF%E4%B8%83%E6%AE%B5508%E8%99%9F,+1%E6%A8%93,+%E9%BA%A5%E7%95%B6%E5%8B%9E-%E6%9D%B1%E5%8B%A2%E4%B8%AD%E6%AD%A3%E9%A4%90%E5%BB%B3%EF%BC%8D%E8%A8%AD%E6%9C%89%E5%BE%97%E4%BE%86%E9%80%9F/%E5%8F%B0%E7%81%A3%E8%87%BA%E4%B8%AD%E5%B8%82%E5%8C%97%E5%B1%AF%E5%8D%80%E6%B0%B4%E6%B9%B3%E9%87%8C%E6%96%87%E5%BF%83%E8%B7%AF%E5%9B%9B%E6%AE%B581%E8%99%9F,+17+%E6%A8%93+%E8%8F%AF%E5%8D%97+%E9%8A%80%E8%A1%8C+%E6%A8%93+%E4%B8%8A,+LOOP%E8%BF%B4%E5%9C%88%E5%AF%86%E5%AE%A4%E9%80%83%E8%84%AB+%E6%96%87%E5%BF%83%E6%9C%AC%E9%A4%A8/data=!4m14!4m13!1m5!1m1!19sChIJS3WaSWAcaTQRHr3itoeC9HE!2m2!1d120.82445799999999!2d24.2580167!1m5!1m1!19sChIJwW4Ek9EXaTQRlyz4-N9Usvg!2m2!1d120.67267989999999!2d24.174223599999998!3e0?entry=gemini&utm_source=gemini&utm_campaign=gem-default", "visual": {"icon": "⛓️", "bg": "linear-gradient(135deg, #334155 0%, #475569 55%, #0f172a 100%)"}}, {"id": "doll", "name": "娃娃", "studio": "Loop 迴圈（文心本館）", "source": "Loop 迴圈", "district": "北屯區", "difficulty": "medium", "difficultyLabel": "中度玩家", "style": "horror", "styleLabel": "古宅恐怖", "hasNpc": false, "priceNum": 550, "priceText": "約 $550 起/人", "players": "4–8 人", "duration": "60 分鐘", "rating": "4.1 ★ (437)", "distanceKm": 31.2, "driveMin": 37, "routeNote": "經國道1號", "address": "台中市北屯區文心路四段81號 17樓", "summary": "古宅懸疑與詭異人偶交織的恐怖主題，機關與氣氛營造兼具，適合已有密室經驗、想挑戰膽量的玩家。", "tags": ["中度玩家", "古宅懸疑", "恐怖驚悚"], "themeUrl": "https://loopescape.com/rooms", "bookingUrl": "https://loopescape.com/booking", "mapUrl": "https://www.google.com/maps/dir/%E5%8F%B0%E7%81%A3%E8%87%BA%E4%B8%AD%E5%B8%82%E6%9D%B1%E5%8B%A2%E5%8D%80%E5%8C%97%E8%88%88%E9%87%8C%E6%9D%B1%E9%97%9C%E8%B7%AF%E4%B8%83%E6%AE%B5508%E8%99%9F,+1%E6%A8%93,+%E9%BA%A5%E7%95%B6%E5%8B%9E-%E6%9D%B1%E5%8B%A2%E4%B8%AD%E6%AD%A3%E9%A4%90%E5%BB%B3%EF%BC%8D%E8%A8%AD%E6%9C%89%E5%BE%97%E4%BE%86%E9%80%9F/%E5%8F%B0%E7%81%A3%E8%87%BA%E4%B8%AD%E5%B8%82%E5%8C%97%E5%B1%AF%E5%8D%80%E6%B0%B4%E6%B9%B3%E9%87%8C%E6%96%87%E5%BF%83%E8%B7%AF%E5%9B%9B%E6%AE%B581%E8%99%9F,+17+%E6%A8%93+%E8%8F%AF%E5%8D%97+%E9%8A%80%E8%A1%8C+%E6%A8%93+%E4%B8%8A,+LOOP%E8%BF%B4%E5%9C%88%E5%AF%86%E5%AE%A4%E9%80%83%E8%84%AB+%E6%96%87%E5%BF%83%E6%9C%AC%E9%A4%A8/data=!4m14!4m13!1m5!1m1!19sChIJS3WaSWAcaTQRHr3itoeC9HE!2m2!1d120.82445799999999!2d24.2580167!1m5!1m1!19sChIJwW4Ek9EXaTQRlyz4-N9Usvg!2m2!1d120.67267989999999!2d24.174223599999998!3e0?entry=gemini&utm_source=gemini&utm_campaign=gem-default", "visual": {"icon": "🪆", "bg": "linear-gradient(135deg, #3b0764 0%, #831843 55%, #09090b 100%)"}}, {"id": "jinyi_yuxing", "name": "錦衣御行", "studio": "BGLOCK 推理解謎館（東光園店）", "source": "網路精選 NPC", "district": "東區", "difficulty": "easy", "difficultyLabel": "新手友善", "style": "mild", "styleLabel": "古風沉浸劇場・NPC", "hasNpc": true, "priceNum": 1299, "priceText": "$1,299–$1,499/人", "players": "4–8 人", "duration": "150–180 分鐘（遊戲120分）", "rating": "4.8 ★", "distanceKm": 30.6, "driveMin": 40, "routeNote": "經國道4號", "address": "台中市東區東光園路602號", "summary": "視覺超震撼的全機關古風穿越沉浸式劇場！重視劇情演出與真人 NPC 互動，謎題苦手也能輕鬆享受電影級穿越體驗。", "tags": ["真人NPC", "沉浸劇場", "古風穿越"], "themeUrl": "https://bglock.tw/", "bookingUrl": "https://bglock.tw/", "mapUrl": "https://www.google.com/maps/dir/%E5%8F%B0%E7%81%A3%E8%87%BA%E4%B8%AD%E5%B8%82%E6%9D%B1%E5%8B%A2%E5%8D%80%E5%8C%97%E8%88%88%E9%87%8C%E6%9D%B1%E9%97%9C%E8%B7%AF%E4%B8%83%E6%AE%B5508%E8%99%9F,+1%E6%A8%93,+%E9%BA%A5%E7%95%B6%E5%8B%9E-%E6%9D%B1%E5%8B%A2%E4%B8%AD%E6%AD%A3%E9%A4%90%E5%BB%B3%EF%BC%8D%E8%A8%AD%E6%9C%89%E5%BE%97%E4%BE%86%E9%80%9F/%E5%8F%B0%E7%81%A3%E8%87%BA%E4%B8%AD%E5%B8%82%E6%9D%B1%E5%8D%80%E6%97%B1%E6%BA%AA%E9%87%8C%E6%9D%B1%E5%85%89%E5%9C%92%E8%B7%AF602%E8%99%9F,+BGLOCK%E6%8E%A8%E7%90%86%E8%A7%A3%E8%AC%8E%E9%A4%A8%E6%9D%B1%E5%85%89%E5%9C%92%E5%BA%97(%E9%A0%90%E7%B4%84%2F%E5%8F%96%E6%B6%88%2F%E6%9B%B4%E6%94%B9%E5%A0%B4%E6%AC%A1%E8%AB%8B%E7%A7%81%E8%A8%8AFB%EF%BC%8C%E9%9B%BB%E8%A9%B1%E5%83%85%E6%8F%90%E4%BE%9B%E5%A0%B4%E6%AC%A1%E8%B3%87%E8%A8%8A)/data=!4m14!4m13!1m5!1m1!19sChIJS3WaSWAcaTQRHr3itoeC9HE!2m2!1d120.82445799999999!2d24.2580167!1m5!1m1!19sChIJhUxbgHo9aTQRX22BOsQ3pZU!2m2!1d120.6973033!2d24.1412715!3e0?entry=gemini&utm_source=gemini&utm_campaign=gem-default", "visual": {"icon": "⚔️", "bg": "linear-gradient(135deg, #451a03 0%, #991b1b 55%, #1c1917 100%)"}}, {"id": "house_1095", "name": "壹零玖伍：禁錮之宅", "studio": "BGLOCK 推理解謎館（東光園店）", "source": "網路精選 NPC", "district": "東區", "difficulty": "easy", "difficultyLabel": "新手友善", "style": "mild", "styleLabel": "機關冒險・微恐NPC", "hasNpc": true, "priceNum": 999, "priceText": "$999/人", "players": "4–8 人", "duration": "150 分鐘（含換裝解說）", "rating": "4.5 ★ (金逃獎得主)", "distanceKm": 30.6, "driveMin": 40, "routeNote": "經國道4號", "address": "台中市東區東光園路602號", "summary": "年度獲獎大型農村機關密室！結合換裝、NPC 出沒、攀爬探索與動人劇情，在 $1,000 預算內就能玩到 150 分鐘大製作（建議穿輕便褲裝）。", "tags": ["真人NPC", "千元內大作", "攀爬機關"], "themeUrl": "https://bglock.tw/", "bookingUrl": "https://bglock.tw/", "mapUrl": "https://www.google.com/maps/dir/%E5%8F%B0%E7%81%A3%E8%87%BA%E4%B8%AD%E5%B8%82%E6%9D%B1%E5%8B%A2%E5%8D%80%E5%8C%97%E8%88%88%E9%87%8C%E6%9D%B1%E9%97%9C%E8%B7%AF%E4%B8%83%E6%AE%B5508%E8%99%9F,+1%E6%A8%93,+%E9%BA%A5%E7%95%B6%E5%8B%9E-%E6%9D%B1%E5%8B%A2%E4%B8%AD%E6%AD%A3%E9%A4%90%E5%BB%B3%EF%BC%8D%E8%A8%AD%E6%9C%89%E5%BE%97%E4%BE%86%E9%80%9F/%E5%8F%B0%E7%81%A3%E8%87%BA%E4%B8%AD%E5%B8%82%E6%9D%B1%E5%8D%80%E6%97%B1%E6%BA%AA%E9%87%8C%E6%9D%B1%E5%85%89%E5%9C%92%E8%B7%AF602%E8%99%9F,+BGLOCK%E6%8E%A8%E7%90%86%E8%A7%A3%E8%AC%8E%E9%A4%A8%E6%9D%B1%E5%85%89%E5%9C%92%E5%BA%97(%E9%A0%90%E7%B4%84%2F%E5%8F%96%E6%B6%88%2F%E6%9B%B4%E6%94%B9%E5%A0%B4%E6%AC%A1%E8%AB%8B%E7%A7%81%E8%A8%8AFB%EF%BC%8C%E9%9B%BB%E8%A9%B1%E5%83%85%E6%8F%90%E4%BE%9B%E5%A0%B4%E6%AC%A1%E8%B3%87%E8%A8%8A)/data=!4m14!4m13!1m5!1m1!19sChIJS3WaSWAcaTQRHr3itoeC9HE!2m2!1d120.82445799999999!2d24.2580167!1m5!1m1!19sChIJhUxbgHo9aTQRX22BOsQ3pZU!2m2!1d120.6973033!2d24.1412715!3e0?entry=gemini&utm_source=gemini&utm_campaign=gem-default", "visual": {"icon": "🏚️", "bg": "linear-gradient(135deg, #14532d 0%, #3f6212 55%, #1c1917 100%)"}}, {"id": "shadow_stealth", "name": "暗影潛行", "studio": "Escer 異世客（華美店）", "source": "網路精選 NPC", "district": "西屯區", "difficulty": "medium", "difficultyLabel": "中度玩家", "style": "fun", "styleLabel": "零恐怖・潛行互動", "hasNpc": true, "priceNum": 1000, "priceText": "$1,000/人", "players": "4–8 人", "duration": "約 120 分鐘", "rating": "4.8 ★", "distanceKm": 31.0, "driveMin": 42, "routeNote": "經國道1號", "address": "台中市西屯區寧漢二街7號 B1", "summary": "不敢玩恐怖又想要腎上腺素飆升？這款大型沉浸潛行任務完全不恐怖，透過躲避巡邏與互動潛行帶來滿滿刺激感！", "tags": ["真人NPC", "零恐怖超刺激", "潛行任務"], "themeUrl": "https://www.escer.com.tw/", "bookingUrl": "https://www.escer.com.tw/", "mapUrl": "https://www.google.com/maps/dir/%E5%8F%B0%E7%81%A3%E8%87%BA%E4%B8%AD%E5%B8%82%E6%9D%B1%E5%8B%A2%E5%8D%80%E5%8C%97%E8%88%88%E9%87%8C%E6%9D%B1%E9%97%9C%E8%B7%AF%E4%B8%83%E6%AE%B5508%E8%99%9F,+1%E6%A8%93,+%E9%BA%A5%E7%95%B6%E5%8B%9E-%E6%9D%B1%E5%8B%A2%E4%B8%AD%E6%AD%A3%E9%A4%90%E5%BB%B3%EF%BC%8D%E8%A8%AD%E6%9C%89%E5%BE%97%E4%BE%86%E9%80%9F/%E5%8F%B0%E7%81%A3%E8%87%BA%E4%B8%AD%E5%B8%82%E8%A5%BF%E5%B1%AF%E5%8D%80%E5%AF%A7%E6%BC%A2%E4%BA%8C%E8%A1%977%E8%99%9F,+B1,+Escer%E7%95%B0%E4%B8%96%E5%AE%A2%E8%8F%AF%E7%BE%8E%E5%BA%97-%E5%8F%B0%E4%B8%AD%E5%AF%86%E5%AE%A4%E9%80%83%E8%84%AB/data=!4m14!4m13!1m5!1m1!19sChIJS3WaSWAcaTQRHr3itoeC9HE!2m2!1d120.82445799999999!2d24.2580167!1m5!1m1!19sChIJ81zrOxI9aTQR5KQof_JsnE8!2m2!1d120.6637571!2d24.165178599999997!3e0?entry=gemini&utm_source=gemini&utm_campaign=gem-default", "visual": {"icon": "🥷", "bg": "linear-gradient(135deg, #0f172a 0%, #1d4ed8 55%, #020617 100%)"}}, {"id": "huangtang_inn_2", "name": "荒堂客棧2：武林江湖生活", "studio": "少一根筋實境遊戲工作室", "source": "網路精選 NPC", "district": "西屯區", "difficulty": "easy", "difficultyLabel": "新手入門", "style": "fun", "styleLabel": "爆笑RPG・即興NPC", "hasNpc": true, "priceNum": 500, "priceText": "$500 起/人", "players": "2–8 人", "duration": "60 分鐘", "rating": "新手推薦", "distanceKm": 33.1, "driveMin": 36, "routeNote": "經國道1號", "address": "台中市西屯區大墩十九街225號 2樓", "summary": "結合武俠 RPG 與即興互動演出的非典型歡樂密室！完全不恐怖、謎題親民，超適合喜歡跟 NPC 鬥嘴演戲的朋友團。", "tags": ["真人NPC", "RPG即興互動", "不恐怖"], "themeUrl": "https://escape.bar/post/ten-room-escape-games-to-newbie-in-taichung", "bookingUrl": "https://escape.bar/", "mapUrl": "https://www.google.com/maps/dir/%E5%8F%B0%E7%81%A3%E8%87%BA%E4%B8%AD%E5%B8%82%E6%9D%B1%E5%8B%A2%E5%8D%80%E5%8C%97%E8%88%88%E9%87%8C%E6%9D%B1%E9%97%9C%E8%B7%AF%E4%B8%83%E6%AE%B5508%E8%99%9F,+1%E6%A8%93,+%E9%BA%A5%E7%95%B6%E5%8B%9E-%E6%9D%B1%E5%8B%A2%E4%B8%AD%E6%AD%A3%E9%A4%90%E5%BB%B3%EF%BC%8D%E8%A8%AD%E6%9C%89%E5%BE%97%E4%BE%86%E9%80%9F/%E5%8F%B0%E6%B9%BE%E8%87%BA%E4%B8%AD%E5%B8%82%E8%A5%BF%E5%B1%AF%E5%8D%80%E4%BD%95%E6%88%90%E9%87%8C%E5%A4%A7%E5%A2%A9%E5%8D%81%E4%B9%9D%E8%A1%97225%E8%99%9F,+2%E6%A8%93,+%E5%B0%91%E4%B8%80%E6%A0%B9%E7%AD%8B%E5%AF%A6%E5%A2%83%E9%81%8A%E6%88%B2%E5%B7%A5%E4%BD%9C%E5%AE%A4/data=!4m14!4m13!1m5!1m1!19sChIJS3WaSWAcaTQRHr3itoeC9HE!2m2!1d120.82445799999999!2d24.2580167!1m5!1m1!19sChIJVbA77Bg9aTQR1I9cpMCznGU!2m2!1d120.65037299999999!2d24.1590152!3e0?entry=gemini&utm_source=gemini&utm_campaign=gem-default", "visual": {"icon": "🍶", "bg": "linear-gradient(135deg, #92400e 0%, #d97706 55%, #451a03 100%)"}}, {"id": "grandma", "name": "外婆", "studio": "Mr.Myth 謎先生密室逃脫", "source": "謎先生", "district": "西區", "difficulty": "easy", "difficultyLabel": "輕度解謎", "style": "mild", "styleLabel": "微微恐・溫暖劇情", "hasNpc": true, "priceNum": 550, "priceText": "$550 起/人", "players": "2–5 人", "duration": "60 分鐘", "rating": "4.7 ★ (240)", "distanceKm": 32.3, "driveMin": 42, "routeNote": "經國道4號", "address": "台中市西區市府路39號 10樓", "summary": "「一段不該被遺忘的回憶。」台語親情劇情搭配超逼真懷舊場景與沉浸演繹，幾乎不恐怖、謎題輕鬆，帶給玩家滿滿感動。", "tags": ["真人NPC", "輕度解謎", "溫暖親情"], "themeUrl": "https://www.mrmyth.tw/rooms/grandma", "bookingUrl": "https://www.mrmyth.tw/rooms/grandma", "mapUrl": "https://www.google.com/maps/dir/%E5%8F%B0%E7%81%A3%E8%87%BA%E4%B8%AD%E5%B8%82%E6%9D%B1%E5%8B%A2%E5%8D%80%E5%8C%97%E8%88%88%E9%87%8C%E6%9D%B1%E9%97%9C%E8%B7%AF%E4%B8%83%E6%AE%B5508%E8%99%9F,+1%E6%A8%93,+%E9%BA%A5%E7%95%B6%E5%8B%9E-%E6%9D%B1%E5%8B%A2%E4%B8%AD%E6%AD%A3%E9%A4%90%E5%BB%B3%EF%BC%8D%E8%A8%AD%E6%9C%89%E5%BE%97%E4%BE%86%E9%80%9F/%E5%8F%B0%E7%81%A3%E8%87%BA%E4%B8%AD%E5%B8%82%E8%A5%BF%E5%8D%80%E5%88%A9%E6%B0%91%E9%87%8C%E5%B8%82%E5%BA%9C%E8%B7%AF39%E8%99%9F,+10%E6%A8%93,+%E8%AC%8E%E5%85%88%E7%94%9F%E5%AF%86%E5%AE%A4%E9%80%83%E8%84%AB+%E5%8F%B0%E4%B8%AD%E5%AF%86%E5%AE%A4/data=!4m14!4m13!1m5!1m1!19sChIJS3WaSWAcaTQRHr3itoeC9HE!2m2!1d120.82445799999999!2d24.2580167!1m5!1m1!19sChIJsbU9wp49aTQRx0rMlT2HRbs!2m2!1d120.6779131!2d24.1379043!3e0?entry=gemini&utm_source=gemini&utm_campaign=gem-default", "visual": {"icon": "🏡", "bg": "linear-gradient(135deg, #78350f 0%, #b45309 55%, #451a03 100%)"}}, {"id": "cha_qin", "name": "查寢", "studio": "ROOMIN 台中密室逃脫工作室", "source": "網路精選 NPC", "district": "西區", "difficulty": "easy", "difficultyLabel": "新手入門", "style": "horror", "styleLabel": "宿舍驚悚・NPC追逐", "hasNpc": true, "priceNum": 800, "priceText": "$800 起/人", "players": "2–8 人", "duration": "80 分鐘", "rating": "2026新手推薦", "distanceKm": 32.3, "driveMin": 42, "routeNote": "經國道4號", "address": "台中市西區市府路39號 10樓", "summary": "2026 年人氣超高的新手恐怖密室！結合真人 NPC 出沒、黑暗追逐與刺激單人任務，2 人即可開團，就在市府路同棟大樓。", "tags": ["真人NPC", "黑暗追逐", "單人任務"], "themeUrl": "https://escape.bar/post/ten-room-escape-games-to-newbie-in-taichung", "bookingUrl": "https://www.mrmyth.tw/rooms", "mapUrl": "https://www.google.com/maps/dir/%E5%8F%B0%E7%81%A3%E8%87%BA%E4%B8%AD%E5%B8%82%E6%9D%B1%E5%8B%A2%E5%8D%80%E5%8C%97%E8%88%88%E9%87%8C%E6%9D%B1%E9%97%9C%E8%B7%AF%E4%B8%83%E6%AE%B5508%E8%99%9F,+1%E6%A8%93,+%E9%BA%A5%E7%95%B6%E5%8B%9E-%E6%9D%B1%E5%8B%A2%E4%B8%AD%E6%AD%A3%E9%A4%90%E5%BB%B3%EF%BC%8D%E8%A8%AD%E6%9C%89%E5%BE%97%E4%BE%86%E9%80%9F/%E5%8F%B0%E7%81%A3%E8%87%BA%E4%B8%AD%E5%B8%82%E8%A5%BF%E5%8D%80%E5%88%A9%E6%B0%91%E9%87%8C%E5%B8%82%E5%BA%9C%E8%B7%AF39%E8%99%9F,+10%E6%A8%93,+%E8%AC%8E%E5%85%88%E7%94%9F%E5%AF%86%E5%AE%A4%E9%80%83%E8%84%AB+%E5%8F%B0%E4%B8%AD%E5%AF%86%E5%AE%A4/data=!4m14!4m13!1m5!1m1!19sChIJS3WaSWAcaTQRHr3itoeC9HE!2m2!1d120.82445799999999!2d24.2580167!1m5!1m1!19sChIJsbU9wp49aTQRx0rMlT2HRbs!2m2!1d120.6779131!2d24.1379043!3e0?entry=gemini&utm_source=gemini&utm_campaign=gem-default", "visual": {"icon": "🔦", "bg": "linear-gradient(135deg, #18181b 0%, #3730a3 55%, #09090b 100%)"}}, {"id": "gui_dian", "name": "詭店", "studio": "Mr.Myth 謎先生密室逃脫", "source": "謎先生", "district": "西區", "difficulty": "medium", "difficultyLabel": "中度解謎", "style": "mild", "styleLabel": "微恐・NPC演繹", "hasNpc": true, "priceNum": 850, "priceText": "$850 起/人", "players": "2–6 人", "duration": "80 分鐘", "rating": "4.9 ★ (口碑新作)", "distanceKm": 32.3, "driveMin": 42, "routeNote": "經國道4號", "address": "台中市西區市府路39號 10樓", "summary": "「詭故事系列 Part 3」新中式旅館風格的聲光電沉浸密室！搭配專業 NPC 現場演繹，場景美術精緻、微恐卻超有氛圍。", "tags": ["真人NPC", "新中式旅館", "聲光電特效"], "themeUrl": "https://www.mrmyth.tw/rooms", "bookingUrl": "https://www.mrmyth.tw/rooms", "mapUrl": "https://www.google.com/maps/dir/%E5%8F%B0%E7%81%A3%E8%87%BA%E4%B8%AD%E5%B8%82%E6%9D%B1%E5%8B%A2%E5%8D%80%E5%8C%97%E8%88%88%E9%87%8C%E6%9D%B1%E9%97%9C%E8%B7%AF%E4%B8%83%E6%AE%B5508%E8%99%9F,+1%E6%A8%93,+%E9%BA%A5%E7%95%B6%E5%8B%9E-%E6%9D%B1%E5%8B%A2%E4%B8%AD%E6%AD%A3%E9%A4%90%E5%BB%B3%EF%BC%8D%E8%A8%AD%E6%9C%89%E5%BE%97%E4%BE%86%E9%80%9F/%E5%8F%B0%E7%81%A3%E8%87%BA%E4%B8%AD%E5%B8%82%E8%A5%BF%E5%8D%80%E5%88%A9%E6%B0%91%E9%87%8C%E5%B8%82%E5%BA%9C%E8%B7%AF39%E8%99%9F,+10%E6%A8%93,+%E8%AC%8E%E5%85%88%E7%94%9F%E5%AF%86%E5%AE%A4%E9%80%83%E8%84%AB+%E5%8F%B0%E4%B8%AD%E5%AF%86%E5%AE%A4/data=!4m14!4m13!1m5!1m1!19sChIJS3WaSWAcaTQRHr3itoeC9HE!2m2!1d120.82445799999999!2d24.2580167!1m5!1m1!19sChIJsbU9wp49aTQRx0rMlT2HRbs!2m2!1d120.6779131!2d24.1379043!3e0?entry=gemini&utm_source=gemini&utm_campaign=gem-default", "visual": {"icon": "🏮", "bg": "linear-gradient(135deg, #4c0519 0%, #9f1239 55%, #1c1917 100%)"}}, {"id": "gui_yu", "name": "詭獄", "studio": "Mr.Myth 謎先生密室逃脫", "source": "謎先生", "district": "西區", "difficulty": "medium", "difficultyLabel": "中度解謎", "style": "horror", "styleLabel": "中恐・NPC黑暗追逐", "hasNpc": true, "priceNum": 899, "priceText": "$899 起/人", "players": "2–8 人", "duration": "90 分鐘", "rating": "4.9 ★ (全台恐怖前十)", "distanceKm": 32.3, "driveMin": 42, "routeNote": "經國道4號", "address": "台中市西區市府路39號 10樓", "summary": "「詭故事系列 Part 2」結合真實黑暗追逐、聲光電特效與專業 NPC 演繹，恐怖指數全台第九，喜歡刺激尖叫的首選。", "tags": ["真人NPC", "黑暗追逐", "90分鐘"], "themeUrl": "https://www.mrmyth.tw/rooms", "bookingUrl": "https://www.mrmyth.tw/rooms", "mapUrl": "https://www.google.com/maps/dir/%E5%8F%B0%E7%81%A3%E8%87%BA%E4%B8%AD%E5%B8%82%E6%9D%B1%E5%8B%A2%E5%8D%80%E5%8C%97%E8%88%88%E9%87%8C%E6%9D%B1%E9%97%9C%E8%B7%AF%E4%B8%83%E6%AE%B5508%E8%99%9F,+1%E6%A8%93,+%E9%BA%A5%E7%95%B6%E5%8B%9E-%E6%9D%B1%E5%8B%A2%E4%B8%AD%E6%AD%A3%E9%A4%90%E5%BB%B3%EF%BC%8D%E8%A8%AD%E6%9C%89%E5%BE%97%E4%BE%86%E9%80%9F/%E5%8F%B0%E7%81%A3%E8%87%BA%E4%B8%AD%E5%B8%82%E8%A5%BF%E5%8D%80%E5%88%A9%E6%B0%91%E9%87%8C%E5%B8%82%E5%BA%9C%E8%B7%AF39%E8%99%9F,+10%E6%A8%93,+%E8%AC%8E%E5%85%88%E7%94%9F%E5%AF%86%E5%AE%A4%E9%80%83%E8%84%AB+%E5%8F%B0%E4%B8%AD%E5%AF%86%E5%AE%A4/data=!4m14!4m13!1m5!1m1!19sChIJS3WaSWAcaTQRHr3itoeC9HE!2m2!1d120.82445799999999!2d24.2580167!1m5!1m1!19sChIJsbU9wp49aTQRx0rMlT2HRbs!2m2!1d120.6779131!2d24.1379043!3e0?entry=gemini&utm_source=gemini&utm_campaign=gem-default", "visual": {"icon": "🚨", "bg": "linear-gradient(135deg, #09090b 0%, #7f1d1d 55%, #18181b 100%)"}}, {"id": "wuren_village", "name": "武仁新村", "studio": "笨蛋工作室（美村旗艦館）", "source": "網路精選 NPC", "district": "西區", "difficulty": "medium", "difficultyLabel": "中度玩家", "style": "mild", "styleLabel": "眷村懸疑・換裝", "hasNpc": true, "priceNum": 995, "priceText": "$995/人", "players": "6–10 人", "duration": "120 分鐘（含換裝解說）", "rating": "4.9 ★ (金逃獎最佳場景)", "distanceKm": 34.3, "driveMin": 39, "routeNote": "經國道1號", "address": "台中市西區美村路一段36號 B1", "summary": "金逃獎最佳場景機關得主！真實重現民國五十九年眷村實景，結合換裝沉浸演繹與微恐懸疑劇情，適合 6 人以上大團。", "tags": ["真人NPC", "金逃獎得主", "懷舊眷村換裝"], "themeUrl": "https://stupidparticle.com/taichung-escape-room-first-time/", "bookingUrl": "https://stupidparticle.com/", "mapUrl": "https://www.google.com/maps/dir/%E5%8F%B0%E7%81%A3%E8%87%BA%E4%B8%AD%E5%B8%82%E6%9D%B1%E5%8B%A2%E5%8D%80%E5%8C%97%E8%88%88%E9%87%8C%E6%9D%B1%E9%97%9C%E8%B7%AF%E4%B8%83%E6%AE%B5508%E8%99%9F,+1%E6%A8%93,+%E9%BA%A5%E7%95%B6%E5%8B%9E-%E6%9D%B1%E5%8B%A2%E4%B8%AD%E6%AD%A3%E9%A4%90%E5%BB%B3%EF%BC%8D%E8%A8%AD%E6%9C%89%E5%BE%97%E4%BE%86%E9%80%9F/%E5%8F%B0%E7%81%A3%E8%87%BA%E4%B8%AD%E5%B8%82%E8%A5%BF%E5%8D%80%E5%BF%A0%E6%98%8E%E9%87%8C%E7%BE%8E%E6%9D%91%E8%B7%AF%E4%B8%80%E6%AE%B536%E8%99%9F,+B1,+%E7%AC%A8+%E8%9B%8B%E5%B7%A5%E4%BD%9C%E5%AE%A4%E5%AF%86%E5%AE%A4%E9%80%83%E8%84%AB+%E7%BE%8E%E6%9D%91%E6%97%97%E8%89%A6%E9%A4%A8%E3%80%8A%E6%AD%A6%E4%BB%81%E6%96%B0%E6%9D%91%E3%80%8B%E3%80%8A%E5%85%A5%E5%AD%B8%E5%BC%8F%E3%80%8B%E3%80%8A%E5%B9%B3%E5%AE%89%E6%88%B2%E9%99%A2%E3%80%8B/data=!4m14!4m13!1m5!1m1!19sChIJS3WaSWAcaTQRHr3itoeC9HE!2m2!1d120.82445799999999!2d24.2580167!1m5!1m1!19sChIJmzE_Fck9aTQRIPntwapDRXU!2m2!1d120.6616275!2d24.1539471!3e0?entry=gemini&utm_source=gemini&utm_campaign=gem-default", "visual": {"icon": "🏘️", "bg": "linear-gradient(135deg, #3f3f46 0%, #713f12 55%, #18181b 100%)"}}, {"id": "pingan_theater", "name": "平安戲院", "studio": "笨蛋工作室（美村旗艦館）", "source": "網路精選 NPC", "district": "西區", "difficulty": "medium", "difficultyLabel": "中度玩家", "style": "mild", "styleLabel": "懷舊戲院・沉浸微恐", "hasNpc": true, "priceNum": 1200, "priceText": "$1,200/人", "players": "6–8 人", "duration": "150 分鐘", "rating": "5.0 ★", "distanceKm": 34.3, "driveMin": 39, "routeNote": "經國道1號", "address": "台中市西區美村路一段36號 B1", "summary": "電影級古早味戲院實景！特邀國寶級師傅手繪電影海報，劇情峰迴路轉搭配沉浸互動，是台中公認必玩大型劇本之一。", "tags": ["真人NPC", "電影級場景", "150分鐘"], "themeUrl": "https://stupidparticle.com/taichung-escape-room-first-time/", "bookingUrl": "https://stupidparticle.com/", "mapUrl": "https://www.google.com/maps/dir/%E5%8F%B0%E7%81%A3%E8%87%BA%E4%B8%AD%E5%B8%82%E6%9D%B1%E5%8B%A2%E5%8D%80%E5%8C%97%E8%88%88%E9%87%8C%E6%9D%B1%E9%97%9C%E8%B7%AF%E4%B8%83%E6%AE%B5508%E8%99%9F,+1%E6%A8%93,+%E9%BA%A5%E7%95%B6%E5%8B%9E-%E6%9D%B1%E5%8B%A2%E4%B8%AD%E6%AD%A3%E9%A4%90%E5%BB%B3%EF%BC%8D%E8%A8%AD%E6%9C%89%E5%BE%97%E4%BE%86%E9%80%9F/%E5%8F%B0%E7%81%A3%E8%87%BA%E4%B8%AD%E5%B8%82%E8%A5%BF%E5%8D%80%E5%BF%A0%E6%98%8E%E9%87%8C%E7%BE%8E%E6%9D%91%E8%B7%AF%E4%B8%80%E6%AE%B536%E8%99%9F,+B1,+%E7%AC%A8+%E8%9B%8B%E5%B7%A5%E4%BD%9C%E5%AE%A4%E5%AF%86%E5%AE%A4%E9%80%83%E8%84%AB+%E7%BE%8E%E6%9D%91%E6%97%97%E8%89%A6%E9%A4%A8%E3%80%8A%E6%AD%A6%E4%BB%81%E6%96%B0%E6%9D%91%E3%80%8B%E3%80%8A%E5%85%A5%E5%AD%B8%E5%BC%8F%E3%80%8B%E3%80%8A%E5%B9%B3%E5%AE%89%E6%88%B2%E9%99%A2%E3%80%8B/data=!4m14!4m13!1m5!1m1!19sChIJS3WaSWAcaTQRHr3itoeC9HE!2m2!1d120.82445799999999!2d24.2580167!1m5!1m1!19sChIJmzE_Fck9aTQRIPntwapDRXU!2m2!1d120.6616275!2d24.1539471!3e0?entry=gemini&utm_source=gemini&utm_campaign=gem-default", "visual": {"icon": "🎬", "bg": "linear-gradient(135deg, #4c0519 0%, #881337 55%, #18181b 100%)"}}, {"id": "ru_xue_shi", "name": "入學式", "studio": "笨蛋工作室（美村旗艦館）", "source": "網路精選 NPC", "district": "西區", "difficulty": "medium", "difficultyLabel": "中度玩家", "style": "mild", "styleLabel": "日治校園・換裝微恐", "hasNpc": true, "priceNum": 995, "priceText": "$995/人", "players": "6–8 人", "duration": "120 分鐘（含換裝解說）", "rating": "4.8 ★", "distanceKm": 34.3, "driveMin": 39, "routeNote": "經國道1號", "address": "台中市西區美村路一段36號 B1", "summary": "完整還原日治時期校舍場景，提供制服換裝與微恐校園怪談沉浸互動，遊戲結束後甚至還有延伸線上解謎劇情。", "tags": ["真人NPC", "日治校舍換裝", "千元內大作"], "themeUrl": "https://stupidparticle.com/taichung-escape-room-first-time/", "bookingUrl": "https://stupidparticle.com/", "mapUrl": "https://www.google.com/maps/dir/%E5%8F%B0%E7%81%A3%E8%87%BA%E4%B8%AD%E5%B8%82%E6%9D%B1%E5%8B%A2%E5%8D%80%E5%8C%97%E8%88%88%E9%87%8C%E6%9D%B1%E9%97%9C%E8%B7%AF%E4%B8%83%E6%AE%B5508%E8%99%9F,+1%E6%A8%93,+%E9%BA%A5%E7%95%B6%E5%8B%9E-%E6%9D%B1%E5%8B%A2%E4%B8%AD%E6%AD%A3%E9%A4%90%E5%BB%B3%EF%BC%8D%E8%A8%AD%E6%9C%89%E5%BE%97%E4%BE%86%E9%80%9F/%E5%8F%B0%E7%81%A3%E8%87%BA%E4%B8%AD%E5%B8%82%E8%A5%BF%E5%8D%80%E5%BF%A0%E6%98%8E%E9%87%8C%E7%BE%8E%E6%9D%91%E8%B7%AF%E4%B8%80%E6%AE%B536%E8%99%9F,+B1,+%E7%AC%A8+%E8%9B%8B%E5%B7%A5%E4%BD%9C%E5%AE%A4%E5%AF%86%E5%AE%A4%E9%80%83%E8%84%AB+%E7%BE%8E%E6%9D%91%E6%97%97%E8%89%A6%E9%A4%A8%E3%80%8A%E6%AD%A6%E4%BB%81%E6%96%B0%E6%9D%91%E3%80%8B%E3%80%8A%E5%85%A5%E5%AD%B8%E5%BC%8F%E3%80%8B%E3%80%8A%E5%B9%B3%E5%AE%89%E6%88%B2%E9%99%A2%E3%80%8B/data=!4m14!4m13!1m5!1m1!19sChIJS3WaSWAcaTQRHr3itoeC9HE!2m2!1d120.82445799999999!2d24.2580167!1m5!1m1!19sChIJmzE_Fck9aTQRIPntwapDRXU!2m2!1d120.6616275!2d24.1539471!3e0?entry=gemini&utm_source=gemini&utm_campaign=gem-default", "visual": {"icon": "🎒", "bg": "linear-gradient(135deg, #1e293b 0%, #334155 55%, #0f172a 100%)"}}, {"id": "gui_ce", "name": "詭廁", "studio": "勃根地桌遊大忠店（謎先生旗下）", "source": "謎先生 × 勃根地", "district": "西區", "difficulty": "easy", "difficultyLabel": "輕度解謎", "style": "mild", "styleLabel": "微恐・NPC演繹", "hasNpc": true, "priceNum": 649, "priceText": "$649 起/人", "players": "2–6 人", "duration": "60 分鐘", "rating": "4.7 ★ (982)", "distanceKm": 35.0, "driveMin": 42, "routeNote": "經國道1號", "address": "台中市西區大忠街21號", "summary": "「詭故事系列 Part 1」爆紅口碑款！結合聲光電特效與專業 NPC 演繹，解謎難度親民，是體驗沉浸式微恐的最佳起點。", "tags": ["真人NPC", "輕度解謎", "聲光電特效"], "themeUrl": "https://www.mrmyth.tw/rooms", "bookingUrl": "https://www.mrmyth.tw/rooms", "mapUrl": "https://www.google.com/maps/dir/%E5%8F%B0%E7%81%A3%E8%87%BA%E4%B8%AD%E5%B8%82%E6%9D%B1%E5%8B%A2%E5%8D%80%E5%8C%97%E8%88%88%E9%87%8C%E6%9D%B1%E9%97%9C%E8%B7%AF%E4%B8%83%E6%AE%B5508%E8%99%9F,+1%E6%A8%93,+%E9%BA%A5%E7%95%B6%E5%8B%9E-%E6%9D%B1%E5%8B%A2%E4%B8%AD%E6%AD%A3%E9%A4%90%E5%BB%B3%EF%BC%8D%E8%A8%AD%E6%9C%89%E5%BE%97%E4%BE%86%E9%80%9F/%E5%8F%B0%E7%81%A3%E8%87%BA%E4%B8%AD%E5%B8%82%E8%A5%BF%E5%8D%80%E5%85%AC%E5%BE%B7%E9%87%8C%E5%A4%A7%E5%BF%A0%E8%A1%9721%E8%99%9F,+1%E6%A8%93,+%E5%8B%83%E6%A0%B9%E5%9C%B0%E6%A1%8C%E9%81%8A%E5%A4%A7%E5%BF%A0%E5%BA%97/data=!4m14!4m13!1m5!1m1!19sChIJS3WaSWAcaTQRHr3itoeC9HE!2m2!1d120.82445799999999!2d24.2580167!1m5!1m1!19sChIJR6jXAqM9aTQR3gU6d5lWmIM!2m2!1d120.65665059999999!2d24.1443265!3e0?entry=gemini&utm_source=gemini&utm_campaign=gem-default", "visual": {"icon": "🚪", "bg": "linear-gradient(135deg, #1e1b4b 0%, #5b21b6 55%, #09090b 100%)"}}, {"id": "prison_break", "name": "越獄者", "studio": "勃根地桌遊大忠店（謎先生旗下）", "source": "謎先生 × 勃根地", "district": "西區", "difficulty": "easy", "difficultyLabel": "輕度解謎", "style": "fun", "styleLabel": "零恐怖・合作", "hasNpc": false, "priceNum": 499, "priceText": "$499 起/人", "players": "2–6 人", "duration": "60 分鐘", "rating": "4.8 ★", "distanceKm": 35.0, "driveMin": 42, "routeNote": "經國道1號", "address": "台中市西區大忠街21號", "summary": "零恐怖、重度團隊合作的逃獄主題！每個人都有專屬任務，節奏緊湊有趣，非常適合怕黑怕鬼的朋友或團建聚會。", "tags": ["輕度解謎", "零恐怖", "重度合作"], "themeUrl": "https://www.mrmyth.tw/rooms", "bookingUrl": "https://www.mrmyth.tw/rooms", "mapUrl": "https://www.google.com/maps/dir/%E5%8F%B0%E7%81%A3%E8%87%BA%E4%B8%AD%E5%B8%82%E6%9D%B1%E5%8B%A2%E5%8D%80%E5%8C%97%E8%88%88%E9%87%8C%E6%9D%B1%E9%97%9C%E8%B7%AF%E4%B8%83%E6%AE%B5508%E8%99%9F,+1%E6%A8%93,+%E9%BA%A5%E7%95%B6%E5%8B%9E-%E6%9D%B1%E5%8B%A2%E4%B8%AD%E6%AD%A3%E9%A4%90%E5%BB%B3%EF%BC%8D%E8%A8%AD%E6%9C%89%E5%BE%97%E4%BE%86%E9%80%9F/%E5%8F%B0%E7%81%A3%E8%87%BA%E4%B8%AD%E5%B8%82%E8%A5%BF%E5%8D%80%E5%85%AC%E5%BE%B7%E9%87%8C%E5%A4%A7%E5%BF%A0%E8%A1%9721%E8%99%9F,+1%E6%A8%93,+%E5%8B%83%E6%A0%B9%E5%9C%B0%E6%A1%8C%E9%81%8A%E5%A4%A7%E5%BF%A0%E5%BA%97/data=!4m14!4m13!1m5!1m1!19sChIJS3WaSWAcaTQRHr3itoeC9HE!2m2!1d120.82445799999999!2d24.2580167!1m5!1m1!19sChIJR6jXAqM9aTQR3gU6d5lWmIM!2m2!1d120.65665059999999!2d24.1443265!3e0?entry=gemini&utm_source=gemini&utm_campaign=gem-default", "visual": {"icon": "🔓", "bg": "linear-gradient(135deg, #064e3b 0%, #059669 55%, #022c22 100%)"}}, {"id": "orphan", "name": "孤兒怨", "studio": "勃根地桌遊大忠店（謎先生旗下）", "source": "謎先生 × 勃根地", "district": "西區", "difficulty": "medium", "difficultyLabel": "中度解謎", "style": "mild", "styleLabel": "入門微恐", "hasNpc": false, "priceNum": 450, "priceText": "$450 起/人", "players": "2–6 人", "duration": "70 分鐘", "rating": "4.8 ★", "distanceKm": 35.0, "driveMin": 42, "routeNote": "經國道1號", "address": "台中市西區大忠街21號", "summary": "入門級微恐氣氛加上巧妙的多重機關，70 分鐘價格只要 $450 起，2 人即可成行，CP 值極高。", "tags": ["入門恐怖", "多重機關", "2人成行"], "themeUrl": "https://www.mrmyth.tw/rooms", "bookingUrl": "https://www.mrmyth.tw/rooms", "mapUrl": "https://www.google.com/maps/dir/%E5%8F%B0%E7%81%A3%E8%87%BA%E4%B8%AD%E5%B8%82%E6%9D%B1%E5%8B%A2%E5%8D%80%E5%8C%97%E8%88%88%E9%87%8C%E6%9D%B1%E9%97%9C%E8%B7%AF%E4%B8%83%E6%AE%B5508%E8%99%9F,+1%E6%A8%93,+%E9%BA%A5%E7%95%B6%E5%8B%9E-%E6%9D%B1%E5%8B%A2%E4%B8%AD%E6%AD%A3%E9%A4%90%E5%BB%B3%EF%BC%8D%E8%A8%AD%E6%9C%89%E5%BE%97%E4%BE%86%E9%80%9F/%E5%8F%B0%E7%81%A3%E8%87%BA%E4%B8%AD%E5%B8%82%E8%A5%BF%E5%8D%80%E5%85%AC%E5%BE%B7%E9%87%8C%E5%A4%A7%E5%BF%A0%E8%A1%9721%E8%99%9F,+1%E6%A8%93,+%E5%8B%83%E6%A0%B9%E5%9C%B0%E6%A1%8C%E9%81%8A%E5%A4%A7%E5%BF%A0%E5%BA%97/data=!4m14!4m13!1m5!1m1!19sChIJS3WaSWAcaTQRHr3itoeC9HE!2m2!1d120.82445799999999!2d24.2580167!1m5!1m1!19sChIJR6jXAqM9aTQR3gU6d5lWmIM!2m2!1d120.65665059999999!2d24.1443265!3e0?entry=gemini&utm_source=gemini&utm_campaign=gem-default", "visual": {"icon": "🧸", "bg": "linear-gradient(135deg, #312e81 0%, #4338ca 55%, #1e1b4b 100%)"}}, {"id": "poop_power", "name": "屎力全開", "studio": "勃根地桌遊大忠店（謎先生旗下）", "source": "謎先生 × 勃根地", "district": "西區", "difficulty": "medium", "difficultyLabel": "中度解謎", "style": "fun", "styleLabel": "零恐怖・爆笑", "hasNpc": false, "priceNum": 450, "priceText": "$450 起/人", "players": "2–6 人", "duration": "70 分鐘", "rating": "4.9 ★", "distanceKm": 35.0, "driveMin": 42, "routeNote": "經國道1號", "address": "台中市西區大忠街21號", "summary": "笑到肚子痛的白爛搞笑主題！完全沒有恐怖元素，機關充滿創意與特殊機制，非常適合想純粹開懷大笑的朋友團。", "tags": ["零恐怖", "白爛搞笑", "創意機關"], "themeUrl": "https://www.mrmyth.tw/rooms", "bookingUrl": "https://www.mrmyth.tw/rooms", "mapUrl": "https://www.google.com/maps/dir/%E5%8F%B0%E7%81%A3%E8%87%BA%E4%B8%AD%E5%B8%82%E6%9D%B1%E5%8B%A2%E5%8D%80%E5%8C%97%E8%88%88%E9%87%8C%E6%9D%B1%E9%97%9C%E8%B7%AF%E4%B8%83%E6%AE%B5508%E8%99%9F,+1%E6%A8%93,+%E9%BA%A5%E7%95%B6%E5%8B%9E-%E6%9D%B1%E5%8B%A2%E4%B8%AD%E6%AD%A3%E9%A4%90%E5%BB%B3%EF%BC%8D%E8%A8%AD%E6%9C%89%E5%BE%97%E4%BE%86%E9%80%9F/%E5%8F%B0%E7%81%A3%E8%87%BA%E4%B8%AD%E5%B8%82%E8%A5%BF%E5%8D%80%E5%85%AC%E5%BE%B7%E9%87%8C%E5%A4%A7%E5%BF%A0%E8%A1%9721%E8%99%9F,+1%E6%A8%93,+%E5%8B%83%E6%A0%B9%E5%9C%B0%E6%A1%8C%E9%81%8A%E5%A4%A7%E5%BF%A0%E5%BA%97/data=!4m14!4m13!1m5!1m1!19sChIJS3WaSWAcaTQRHr3itoeC9HE!2m2!1d120.82445799999999!2d24.2580167!1m5!1m1!19sChIJR6jXAqM9aTQR3gU6d5lWmIM!2m2!1d120.65665059999999!2d24.1443265!3e0?entry=gemini&utm_source=gemini&utm_campaign=gem-default", "visual": {"icon": "🚽", "bg": "linear-gradient(135deg, #b45309 0%, #eab308 55%, #713f12 100%)"}}, {"id": "xie_ji", "name": "邪祭", "studio": "密謎情報局", "source": "逃脫吧", "district": "西區", "difficulty": "medium", "difficultyLabel": "中度玩家", "style": "horror", "styleLabel": "劇情恐怖・NPC神作", "hasNpc": true, "priceNum": 1100, "priceText": "$1,100 起/人", "players": "4–8 人", "duration": "約 110 分鐘", "rating": "5.0 ★ (2,424)", "distanceKm": 35.1, "driveMin": 42, "routeNote": "經國道1號", "address": "台中市西區臺灣大道二段186號 11樓之5", "summary": "逃脫吧破兩千則評價仍維持 5.0 滿分的台中現象級神作！台式恐怖搭配沉浸式真人演繹與頂級美術，預算充足絕對必玩。", "tags": ["真人NPC", "5.0滿分神作", "劇情厲害"], "themeUrl": "https://escape.bar/game/25365", "bookingUrl": "https://escape.bar/game/25365", "mapUrl": "https://www.google.com/maps/dir/%E5%8F%B0%E7%81%A3%E8%87%BA%E4%B8%AD%E5%B8%82%E6%9D%B1%E5%8B%A2%E5%8D%80%E5%8C%97%E8%88%88%E9%87%8C%E6%9D%B1%E9%97%9C%E8%B7%AF%E4%B8%83%E6%AE%B5508%E8%99%9F,+1%E6%A8%93,+%E9%BA%A5%E7%95%B6%E5%8B%9E-%E6%9D%B1%E5%8B%A2%E4%B8%AD%E6%AD%A3%E9%A4%90%E5%BB%B3%EF%BC%8D%E8%A8%AD%E6%9C%89%E5%BE%97%E4%BE%86%E9%80%9F/%E5%8F%B0%E7%81%A3%E8%87%BA%E4%B8%AD%E5%B8%82%E8%A5%BF%E5%8D%80%E6%B0%91%E9%BE%8D%E9%87%8C%E8%87%BA%E7%81%A3%E5%A4%A7%E9%81%93%E4%BA%8C%E6%AE%B5186%E8%99%9F,+11%E6%A8%93%E4%B9%8B5,+%E5%AF%86%E8%AC%8E%E6%83%85%E5%A0%B1%E5%B1%80%E3%80%90%E5%AF%86%E5%AE%A4%E9%80%83%E8%84%AB%E2%80%A2%E5%AF%A6%E5%A2%83%E9%AB%94%E9%A9%97%E2%80%A2%E6%B4%BB%E5%8B%95%E4%BC%81%E5%8A%83%E3%80%91/data=!4m14!4m13!1m5!1m1!19sChIJS3WaSWAcaTQRHr3itoeC9HE!2m2!1d120.82445799999999!2d24.2580167!1m5!1m1!19sChIJY8kth8s9aTQRJX-5zHa3aAc!2m2!1d120.66996739999999!2d24.151413299999998!3e0?entry=gemini&utm_source=gemini&utm_campaign=gem-default", "visual": {"icon": "🔥", "bg": "linear-gradient(135deg, #450a0a 0%, #b91c1c 50%, #431407 100%)"}}, {"id": "wang_sheng_lu", "name": "往生錄", "studio": "逃脫吧精選・沉浸劇場", "source": "逃脫吧", "district": "中區", "difficulty": "medium", "difficultyLabel": "中度玩家", "style": "mild", "styleLabel": "沉浸劇場・NPC換裝", "hasNpc": true, "priceNum": 1750, "priceText": "$1,750 起/人", "players": "6–8 人", "duration": "150 分鐘（含換裝）", "rating": "4.7 ★ (64)", "distanceKm": 32.3, "driveMin": 47, "routeNote": "經國道4號", "address": "台中市中區平等街32號", "summary": "2026 年全新開幕的大型沉浸式劇場！長達 150 分鐘結合換裝、角色扮演與精湛真人演員互動，帶來電影級的沉浸體驗。", "tags": ["真人NPC", "2026新作", "沉浸劇場"], "themeUrl": "https://escape.bar/game/28018", "bookingUrl": "https://escape.bar/game/28018", "mapUrl": "https://www.google.com/maps/dir/%E5%8F%B0%E7%81%A3%E8%87%BA%E4%B8%AD%E5%B8%82%E6%9D%B1%E5%8B%A2%E5%8D%80%E5%8C%97%E8%88%88%E9%87%8C%E6%9D%B1%E9%97%9C%E8%B7%AF%E4%B8%83%E6%AE%B5508%E8%99%9F,+1%E6%A8%93,+%E9%BA%A5%E7%95%B6%E5%8B%9E-%E6%9D%B1%E5%8B%A2%E4%B8%AD%E6%AD%A3%E9%A4%90%E5%BB%B3%EF%BC%8D%E8%A8%AD%E6%9C%89%E5%BE%97%E4%BE%86%E9%80%9F/%E5%8F%B0%E7%81%A3%E8%87%BA%E4%B8%AD%E5%B8%82%E4%B8%AD%E5%8D%80%E5%85%89%E5%BE%A9%E9%87%8C%E5%B9%B3%E7%AD%89%E8%A1%9732%E8%99%9F/data=!4m14!4m13!1m5!1m1!19sChIJS3WaSWAcaTQRHr3itoeC9HE!2m2!1d120.82445799999999!2d24.2580167!1m5!1m1!19sChIJ14fF5RI9aTQRiqXGoA08MVE!2m2!1d120.679796!2d24.1403189!3e0?entry=gemini&utm_source=gemini&utm_campaign=gem-default", "visual": {"icon": "🎭", "bg": "linear-gradient(135deg, #2e1065 0%, #6d28d9 55%, #0f172a 100%)"}}, {"id": "yuan_wish", "name": "願", "studio": "黃色起司密室逃脫", "source": "網路精選 NPC", "district": "中區", "difficulty": "medium", "difficultyLabel": "中度玩家", "style": "horror", "styleLabel": "全台恐怖前五・NPC", "hasNpc": true, "priceNum": 650, "priceText": "$650 起/人", "players": "4–8 人", "duration": "120 分鐘（遊戲90分）", "rating": "全台恐怖 #5", "distanceKm": 32.4, "driveMin": 47, "routeNote": "經國道4號", "address": "台中市中區綠川西街85號 12樓之1", "summary": "榮登全台恐怖指數第五名！以台灣陳舊公寓為舞台，極昏暗壓迫的場景加上真人 NPC 出沒，只要 $650 起就能玩到 2 小時重恐體驗。", "tags": ["真人NPC", "全台恐怖前五", "高CP值重恐"], "themeUrl": "https://escape.bar/post/ten-horror-room-escape-games-in-taiwan", "bookingUrl": "https://escape.bar/", "mapUrl": "https://www.google.com/maps/dir/%E5%8F%B0%E7%81%A3%E8%87%BA%E4%B8%AD%E5%B8%82%E6%9D%B1%E5%8B%A2%E5%8D%80%E5%8C%97%E8%88%88%E9%87%8C%E6%9D%B1%E9%97%9C%E8%B7%AF%E4%B8%83%E6%AE%B5508%E8%99%9F,+1%E6%A8%93,+%E9%BA%A5%E7%95%B6%E5%8B%9E-%E6%9D%B1%E5%8B%A2%E4%B8%AD%E6%AD%A3%E9%A4%90%E5%BB%B3%EF%BC%8D%E8%A8%AD%E6%9C%89%E5%BE%97%E4%BE%86%E9%80%9F/%E5%8F%B0%E7%81%A3%E8%87%BA%E4%B8%AD%E5%B8%82%E4%B8%AD%E5%8D%80%E7%B6%A0%E5%B7%9D%E9%87%8C%E7%B6%A0%E5%B7%9D%E8%A5%BF%E8%A1%9785%E8%99%9F,+12%E6%A8%93%E4%B9%8B%E4%B8%80,+%E9%BB%83%E8%89%B2%E8%B5%B7%E5%8F%B8%E5%AF%86%E5%AE%A4%E9%80%83%E8%84%AB/data=!4m14!4m13!1m5!1m1!19sChIJS3WaSWAcaTQRHr3itoeC9HE!2m2!1d120.82445799999999!2d24.2580167!1m5!1m1!19sChIJtZo9xIg9aTQRR_yg4S2dB4o!2m2!1d120.68246959999999!2d24.1375557!3e0?entry=gemini&utm_source=gemini&utm_campaign=gem-default", "visual": {"icon": "🕯️", "bg": "linear-gradient(135deg, #09090b 0%, #991b1b 55%, #000000 100%)"}}, {"id": "dan_sheng", "name": "誕生", "studio": "百室達密室逃脫工作室", "source": "逃脫吧", "district": "大里區", "difficulty": "medium", "difficultyLabel": "中度玩家", "style": "horror", "styleLabel": "大型恐怖・NPC", "hasNpc": true, "priceNum": 1200, "priceText": "$1,200 起/人", "players": "4–8 人", "duration": "150 分鐘（含解說）", "rating": "4.9 ★ (622)", "distanceKm": 35.7, "driveMin": 38, "routeNote": "經國道4號轉台74線", "address": "台中市大里區國光路二段500號 11樓之2", "summary": "2026 年超高人氣恐怖大作！長達 2 小時的遊戲本體搭配真人 NPC 演繹，緊張刺激程度爆表，走台 74 線從東勢過去只要約 38 分鐘。", "tags": ["真人NPC", "2026人氣大作", "150分鐘"], "themeUrl": "https://escape.bar/game/26907", "bookingUrl": "https://escape.bar/firm/26898", "mapUrl": "https://www.google.com/maps/dir/%E5%8F%B0%E7%81%A3%E8%87%BA%E4%B8%AD%E5%B8%82%E6%9D%B1%E5%8B%A2%E5%8D%80%E5%8C%97%E8%88%88%E9%87%8C%E6%9D%B1%E9%97%9C%E8%B7%AF%E4%B8%83%E6%AE%B5508%E8%99%9F,+1%E6%A8%93,+%E9%BA%A5%E7%95%B6%E5%8B%9E-%E6%9D%B1%E5%8B%A2%E4%B8%AD%E6%AD%A3%E9%A4%90%E5%BB%B3%EF%BC%8D%E8%A8%AD%E6%9C%89%E5%BE%97%E4%BE%86%E9%80%9F/%E5%8F%B0%E7%81%A3%E8%87%BA%E4%B8%AD%E5%B8%82%E5%A4%A7%E9%87%8C%E5%8D%80%E6%9D%B1%E8%88%88%E9%87%8C%E5%9C%8B%E5%85%89%E8%B7%AF%E4%BA%8C%E6%AE%B5500%E8%99%9F,+11%E6%A8%93%E4%B9%8B%E4%BA%8C,+%E7%99%BE%E5%AE%A4%E9%81%94%E5%AF%86%E5%AE%A4%E9%80%83%E8%84%AB%E5%B7%A5%E4%BD%9C%E5%AE%A4/data=!4m14!4m13!1m5!1m1!19sChIJS3WaSWAcaTQRHr3itoeC9HE!2m2!1d120.82445799999999!2d24.2580167!1m5!1m1!19sChIJBVYXdAA9aTQR5N_h8aj_jTA!2m2!1d120.67983179999999!2d24.1105229!3e0?entry=gemini&utm_source=gemini&utm_campaign=gem-default", "visual": {"icon": "👁️", "bg": "linear-gradient(135deg, #18181b 0%, #991b1b 55%, #450a0a 100%)"}}, {"id": "san_geng", "name": "三更（鎮冥）", "studio": "鎮冥工作室", "source": "網路精選 NPC", "district": "大里區", "difficulty": "medium", "difficultyLabel": "中度玩家", "style": "horror", "styleLabel": "全台恐怖第一・NPC", "hasNpc": true, "priceNum": 2000, "priceText": "$2,000 起/人", "players": "6–8 人", "duration": "150 分鐘", "rating": "全台恐怖 #1", "distanceKm": 35.7, "driveMin": 38, "routeNote": "經國道4號轉台74線", "address": "台中市大里區國光路二段500號 12F", "summary": "逃脫吧全台恐怖指數第一名霸主！150 分鐘超狂百年大宅機關與專業真人演員（NPC）近距離演繹，是膽大玩家的終極試煉。", "tags": ["真人NPC", "全台恐怖第一", "百年大宅"], "themeUrl": "https://mellifluous-jalebi-18d327.netlify.app/", "bookingUrl": "https://mellifluous-jalebi-18d327.netlify.app/", "mapUrl": "https://www.google.com/maps/dir/%E5%8F%B0%E7%81%A3%E8%87%BA%E4%B8%AD%E5%B8%82%E6%9D%B1%E5%8B%A2%E5%8D%80%E5%8C%97%E8%88%88%E9%87%8C%E6%9D%B1%E9%97%9C%E8%B7%AF%E4%B8%83%E6%AE%B5508%E8%99%9F,+1%E6%A8%93,+%E9%BA%A5%E7%95%B6%E5%8B%9E-%E6%9D%B1%E5%8B%A2%E4%B8%AD%E6%AD%A3%E9%A4%90%E5%BB%B3%EF%BC%8D%E8%A8%AD%E6%9C%89%E5%BE%97%E4%BE%86%E9%80%9F/%E5%8F%B0%E7%81%A3%E8%87%BA%E4%B8%AD%E5%B8%82%E5%A4%A7%E9%87%8C%E5%8D%80%E6%9D%B1%E8%88%88%E9%87%8C%E5%9C%8B%E5%85%89%E8%B7%AF%E4%BA%8C%E6%AE%B5500%E8%99%9F,+11%E6%A8%93%E4%B9%8B%E4%BA%8C,+%E7%99%BE%E5%AE%A4%E9%81%94%E5%AF%86%E5%AE%A4%E9%80%83%E8%84%AB%E5%B7%A5%E4%BD%9C%E5%AE%A4/data=!4m14!4m13!1m5!1m1!19sChIJS3WaSWAcaTQRHr3itoeC9HE!2m2!1d120.82445799999999!2d24.2580167!1m5!1m1!19sChIJBVYXdAA9aTQR5N_h8aj_jTA!2m2!1d120.67983179999999!2d24.1105229!3e0?entry=gemini&utm_source=gemini&utm_campaign=gem-default", "visual": {"icon": "⚰️", "bg": "linear-gradient(135deg, #000000 0%, #7f1d1d 55%, #18181b 100%)"}}, {"id": "yumen_shrine", "name": "獄門神社", "studio": "Escer 異世客（忠明南店）", "source": "網路精選 NPC", "district": "南區", "difficulty": "easy", "difficultyLabel": "新手友善", "style": "mild", "styleLabel": "日式沉浸劇場・NPC", "hasNpc": true, "priceNum": 1580, "priceText": "$1,580–$2,080/人", "players": "4–8 人", "duration": "約 120 分鐘", "rating": "4.8 ★", "distanceKm": 39.1, "driveMin": 49, "routeNote": "經國道1號", "address": "台中市南區忠明南路758號 4樓", "summary": "台中頂級日式沉浸式劇場代表作！結合華麗聲光機關與真人演員全程演出，人越多票價越划算，第一次玩就能收穫滿滿震撼感。", "tags": ["真人NPC", "沉浸劇場", "日式神社"], "themeUrl": "https://www.escer.com.tw/", "bookingUrl": "https://www.escer.com.tw/", "mapUrl": "https://www.google.com/maps/dir/%E5%8F%B0%E7%81%A3%E8%87%BA%E4%B8%AD%E5%B8%82%E6%9D%B1%E5%8B%A2%E5%8D%80%E5%8C%97%E8%88%88%E9%87%8C%E6%9D%B1%E9%97%9C%E8%B7%AF%E4%B8%83%E6%AE%B5508%E8%99%9F,+1%E6%A8%93,+%E9%BA%A5%E7%95%B6%E5%8B%9E-%E6%9D%B1%E5%8B%A2%E4%B8%AD%E6%AD%A3%E9%A4%90%E5%BB%B3%EF%BC%8D%E8%A8%AD%E6%9C%89%E5%BE%97%E4%BE%86%E9%80%9F/%E5%8F%B0%E7%81%A3%E8%87%BA%E4%B8%AD%E5%B8%82%E5%8D%97%E5%8D%80%E5%92%8C%E5%B9%B3%E9%87%8C%E5%BF%A0%E6%98%8E%E5%8D%97%E8%B7%AF758%E8%99%9F,+%E5%A4%A7%E5%AE%89%E5%9C%8B%E9%9A%9B%E5%A4%A7%E6%A8%934%E6%A8%93,+Escer%E7%95%B0%E4%B8%96%E5%AE%A2%E5%BF%A0%E6%98%8E%E5%8D%97%E5%BA%97-%E5%8F%B0%E4%B8%AD%E5%AF%86%E5%AE%A4%E9%80%83%E8%84%AB/data=!4m14!4m13!1m5!1m1!19sChIJS3WaSWAcaTQRHr3itoeC9HE!2m2!1d120.82445799999999!2d24.2580167!1m5!1m1!19sChIJD3hYsZI9aTQRdcwOUSmwBjM!2m2!1d120.6599979!2d24.1233397!3e0?entry=gemini&utm_source=gemini&utm_campaign=gem-default", "visual": {"icon": "⛩️", "bg": "linear-gradient(135deg, #4c0519 0%, #be123c 55%, #18181b 100%)"}}, {"id": "jiao_ti", "name": "交替", "studio": "說故事密室逃脫 SoGoods（山西館）", "source": "網路精選 NPC", "district": "北區", "difficulty": "medium", "difficultyLabel": "中度玩家", "style": "horror", "styleLabel": "驚悚懸疑・真人NPC", "hasNpc": true, "priceNum": 550, "priceText": "約 $550 起/人", "players": "4–8 人", "duration": "約 90 分鐘", "rating": "官方認證真人NPC", "distanceKm": 30.9, "driveMin": 40, "routeNote": "經國道1號", "address": "台中市北區山西路一段51號 B1", "summary": "說故事密室逃脫（SoGoods）官方 FAQ 唯一明確標註「有真人 NPC」的招牌懸疑驚悚主題！結合原創沉浸式劇情與突發互動，適合想體驗北區高 CP 值 NPC 密室的隊伍。", "tags": ["真人NPC", "原創懸疑", "高CP值"], "themeUrl": "https://www.sogoods.com.tw/", "bookingUrl": "https://www.sogoods.com.tw/", "mapUrl": "https://www.google.com/maps/dir/%E5%8F%B0%E7%81%A3%E8%87%BA%E4%B8%AD%E5%B8%82%E6%9D%B1%E5%8B%A2%E5%8D%80%E5%8C%97%E8%88%88%E9%87%8C%E6%9D%B1%E9%97%9C%E8%B7%AF%E4%B8%83%E6%AE%B5508%E8%99%9F,+1%E6%A8%93,+%E9%BA%A5%E7%95%B6%E5%8B%9E-%E6%9D%B1%E5%8B%A2%E4%B8%AD%E6%AD%A3%E9%A4%90%E5%BB%B3%EF%BC%8D%E8%A8%AD%E6%9C%89%E5%BE%97%E4%BE%86%E9%80%9F/%E5%8F%B0%E7%81%A3%E8%87%BA%E4%B8%AD%E5%B8%82%E5%8C%97%E5%8D%80%E8%B3%B4%E5%8E%9D%E9%87%8C%E5%B1%B1%E8%A5%BF%E8%B7%AF%E4%B8%80%E6%AE%B551%E8%99%9F,+%E5%85%A5%E5%8F%A3%E5%9C%A8%E9%9D%A2%E5%90%91%E8%AD%A6%E8%A1%9B%E5%AE%A4%E5%B7%A6%E9%82%8A%E9%80%8F%E6%98%8E%E6%AB%A5%E7%AA%97,+B1,+%E8%AA%AA%E6%95%85%E4%BA%8B%E5%AF%86%E5%AE%A4%E9%80%83%E8%84%AB-%E5%B1%B1%E8%A5%BF%E9%A4%A8-%E5%8F%B0%E4%B8%AD%E5%AF%86%E5%AE%A4%E9%80%83%E8%84%AB%E5%B7%A5%E4%BD%9C%E5%AE%A4/data=!4m14!4m13!1m5!1m1!19sChIJS3WaSWAcaTQRHr3itoeC9HE!2m2!1d120.82445799999999!2d24.2580167!1m5!1m1!19sChIJ8xXQg249aTQRWydxt4Qf_2Y!2m2!1d120.6752971!2d24.1656752!3e0?entry=gemini&utm_source=gemini&utm_campaign=gem-default", "visual": {"icon": "🪞", "bg": "linear-gradient(135deg, #1f2937 0%, #4c1d95 55%, #09090b 100%)"}}, {"id": "freak_land", "name": "弗瑞克樂園", "studio": "Escer 異世客（民權店）", "source": "網路精選 NPC", "district": "北區", "difficulty": "easy", "difficultyLabel": "新手友善", "style": "mild", "styleLabel": "美式微恐・NPC互動", "hasNpc": true, "priceNum": 550, "priceText": "約 $550 起/人", "players": "4–8 人", "duration": "約 90 分鐘", "rating": "美式歡樂微恐", "distanceKm": 31.3, "driveMin": 40, "routeNote": "經國道1號", "address": "台中市北區民權路559號 2樓", "summary": "廢棄樂園場景搭配美式黑色幽默與真人 NPC 互動！不時小嚇一下但又充滿歡樂氣氛，不會過度崩潰，解謎流暢適合新手揪團。", "tags": ["真人NPC", "美式幽默", "廢棄樂園"], "themeUrl": "https://www.escer.com.tw/", "bookingUrl": "https://www.escer.com.tw/", "mapUrl": "https://www.google.com/maps/dir/%E5%8F%B0%E7%81%A3%E8%87%BA%E4%B8%AD%E5%B8%82%E6%9D%B1%E5%8B%A2%E5%8D%80%E5%8C%97%E8%88%88%E9%87%8C%E6%9D%B1%E9%97%9C%E8%B7%AF%E4%B8%83%E6%AE%B5508%E8%99%9F,+1%E6%A8%93,+%E9%BA%A5%E7%95%B6%E5%8B%9E-%E6%9D%B1%E5%8B%A2%E4%B8%AD%E6%AD%A3%E9%A4%90%E5%BB%B3%EF%BC%8D%E8%A8%AD%E6%9C%89%E5%BE%97%E4%BE%86%E9%80%9F/%E5%8F%B0%E7%81%A3%E8%87%BA%E4%B8%AD%E5%B8%82%E5%8C%97%E5%8D%80%E6%B0%91%E6%AC%8A%E8%B7%AF559%E8%99%9F,+2F,+Escer%E7%95%B0%E4%B8%96%E5%AE%A2%E6%B0%91%E6%AC%8A%E5%BA%97-%E5%8F%B0%E4%B8%AD%E5%AF%86%E5%AE%A4%E9%80%83%E8%84%AB/data=!4m14!4m13!1m5!1m1!19sChIJS3WaSWAcaTQRHr3itoeC9HE!2m2!1d120.82445799999999!2d24.2580167!1m5!1m1!19sChIJEwzoGN89aTQRlzEcYh1KjuE!2m2!1d120.6702905!2d24.1618387!3e0?entry=gemini&utm_source=gemini&utm_campaign=gem-default", "visual": {"icon": "🤡", "bg": "linear-gradient(135deg, #312e81 0%, #991b1b 55%, #18181b 100%)"}}];
+    const DISTRICT_ORDER = ["太平區", "北區", "北屯區", "東區", "西屯區", "西區", "中區", "大里區", "南區"];
 
-    // --- State ---
     let state = {
       district: "all",
+      npc: "all",
       price: "all",
       diff: "all",
       style: "all",
@@ -713,14 +802,13 @@
       activeGameId: null
     };
 
-    // --- Anti-Ballot-Stuffing Fingerprint & Storage ---
     function getDeviceFingerprint() {
       try {
         const canvas = document.createElement("canvas");
         const ctx = canvas.getContext("2d");
         ctx.textBaseline = "top";
         ctx.font = "14px Arial";
-        ctx.fillText("tc-escape-vote-fp-v3", 2, 2);
+        ctx.fillText("tc-escape-vote-fp-v4", 2, 2);
         const raw = [
           navigator.userAgent,
           navigator.language,
@@ -740,8 +828,8 @@
     }
 
     const DEVICE_FP = getDeviceFingerprint();
-    const VOTE_LOCK_KEY = "tc_escape_v3_voted_" + DEVICE_FP;
-    const VOTES_STORE_KEY = "tc_escape_v3_votes_map";
+    const VOTE_LOCK_KEY = "tc_escape_v4_voted_" + DEVICE_FP;
+    const VOTES_STORE_KEY = "tc_escape_v4_votes_map";
 
     function getCookie(name) {
       const m = document.cookie.match(new RegExp("(^| )" + name + "=([^;]+)"));
@@ -753,27 +841,47 @@
       document.cookie = `${name}=${encodeURIComponent(value)};expires=${d.toUTCString()};path=/;SameSite=Lax`;
     }
 
+    function sanitizeVotes(raw) {
+      const clean = {};
+      if (!raw || typeof raw !== "object" || raw.error) return clean;
+      for (const [k, v] of Object.entries(raw)) {
+        const n = Number(v);
+        if (Number.isFinite(n) && n >= 0) clean[k] = n;
+      }
+      return clean;
+    }
+
     async function loadVotes() {
-      // Check local anti-repeat lock (localStorage + Cookie)
-      state.myVote = localStorage.getItem(VOTE_LOCK_KEY) || getCookie("tc_escape_voted_id") || null;
+      state.myVote = localStorage.getItem(VOTE_LOCK_KEY) || getCookie("tc_escape_v4_voted_id") || null;
 
       if (FIREBASE_DB_URL) {
         try {
+          const cleanBase = FIREBASE_DB_URL.replace(/\/+$/, "");
           const [votesRes, fpRes] = await Promise.all([
-            fetch(`${FIREBASE_DB_URL}/votes.json`),
-            fetch(`${FIREBASE_DB_URL}/voters/${DEVICE_FP}.json`)
+            fetch(`${cleanBase}/votes.json`),
+            fetch(`${cleanBase}/voters/${DEVICE_FP}.json`)
           ]);
+          if (!votesRes.ok || !fpRes.ok) {
+            throw new Error("FIREBASE_PERMISSION_DENIED");
+          }
           const remoteVotes = await votesRes.json();
           const remoteChoice = await fpRes.json();
-          state.votes = remoteVotes || {};
-          if (remoteChoice) {
+          if ((remoteVotes && remoteVotes.error) || (remoteChoice && remoteChoice.error)) {
+            throw new Error("FIREBASE_PERMISSION_DENIED");
+          }
+          state.votes = sanitizeVotes(remoteVotes);
+          if (typeof remoteChoice === "string" && remoteChoice) {
             state.myVote = remoteChoice;
             localStorage.setItem(VOTE_LOCK_KEY, remoteChoice);
-            setCookie("tc_escape_voted_id", remoteChoice, 365);
+            setCookie("tc_escape_v4_voted_id", remoteChoice, 365);
           }
           document.getElementById("storageModeText").innerText = "雲端同步中（Firebase 即時防灌水）";
-        } catch {
+        } catch (err) {
           loadLocalVotes();
+          document.getElementById("storageModeText").innerText =
+            err.message === "FIREBASE_PERMISSION_DENIED"
+              ? "⚠️ Firebase 權限未開啟（已自動改用本機模式，請至 Firebase 規則開啟讀寫）"
+              : "防灌水保護：本機模式（瀏覽器指紋 + LocalStorage + Cookie）";
         }
       } else {
         loadLocalVotes();
@@ -783,8 +891,7 @@
 
     function loadLocalVotes() {
       try {
-        const saved = JSON.parse(localStorage.getItem(VOTES_STORE_KEY) || "{}");
-        state.votes = saved;
+        state.votes = sanitizeVotes(JSON.parse(localStorage.getItem(VOTES_STORE_KEY) || "{}"));
       } catch {
         state.votes = {};
       }
@@ -802,12 +909,11 @@
       const ok = confirm(`確定要將唯一的一票投給《${game.name}》嗎？\n（每人限投一票，投出後將鎖定無法修改）`);
       if (!ok) return;
 
-      // Lock immediately
       state.myVote = gameId;
       state.votes[gameId] = (state.votes[gameId] || 0) + 1;
       localStorage.setItem(VOTE_LOCK_KEY, gameId);
       localStorage.setItem(VOTES_STORE_KEY, JSON.stringify(state.votes));
-      setCookie("tc_escape_voted_id", gameId, 365);
+      setCookie("tc_escape_v4_voted_id", gameId, 365);
 
       if (FIREBASE_DB_URL) {
         try {
@@ -823,9 +929,7 @@
               body: JSON.stringify(gameId)
             })
           ]);
-        } catch {
-          // Fallback already saved locally
-        }
+        } catch {}
       }
 
       showToast(`✅ 投票成功！已投給《${game.name}》`);
@@ -833,7 +937,6 @@
       if (state.activeGameId === gameId) openModal(gameId);
     }
 
-    // --- Theme Toggle ---
     function initTheme() {
       const saved = localStorage.getItem("tc_escape_theme") || "dark";
       applyTheme(saved);
@@ -849,10 +952,11 @@
       document.getElementById("themeText").innerText = theme === "dark" ? "切換明亮主題" : "切換暗黑主題";
     }
 
-    // --- Filtering & Rendering ---
     function getFilteredGames() {
       return GAMES.filter(g => {
         if (state.district !== "all" && g.district !== state.district) return false;
+        if (state.npc === "npc" && !g.hasNpc) return false;
+        if (state.npc === "noNpc" && g.hasNpc) return false;
         if (state.price === "600" && g.priceNum > 600) return false;
         if (state.price === "1000" && g.priceNum > 1000) return false;
         if (state.price === "1001" && g.priceNum <= 1000) return false;
@@ -860,7 +964,7 @@
         if (state.style !== "all" && g.style !== state.style) return false;
         if (state.search) {
           const q = state.search.toLowerCase();
-          const hay = (g.name + g.studio + g.district + g.tags.join(" ") + g.summary).toLowerCase();
+          const hay = (g.name + g.studio + g.district + g.tags.join(" ") + g.summary + (g.hasNpc ? " npc 真人 演繹 沉浸" : "")).toLowerCase();
           if (!hay.includes(q)) return false;
         }
         return true;
@@ -874,17 +978,33 @@
     function renderDistrictTabs() {
       const wrap = document.getElementById("districtTabs");
       const counts = { all: GAMES.length };
-      GAMES.forEach(g => counts[g.district] = (counts[g.district] || 0) + 1);
+      let npcCount = 0;
+      GAMES.forEach(g => {
+        counts[g.district] = (counts[g.district] || 0) + 1;
+        if (g.hasNpc) npcCount++;
+      });
       const list = ["all", ...DISTRICT_ORDER.filter(d => counts[d])];
-      wrap.innerHTML = list.map(d => `
+      const npcQuickBtn = `
+        <button class="tab-btn npc-quick ${state.npc === "npc" ? "active" : ""}" onclick="toggleQuickNpc()">
+          🎭 真人 NPC 專區 (${npcCount})
+        </button>
+      `;
+      wrap.innerHTML = npcQuickBtn + list.map(d => `
         <button class="tab-btn ${state.district === d ? "active" : ""}" onclick="setDistrict('${d}')">
           ${d === "all" ? "📍 全部地區" : d} (${counts[d]})
         </button>
       `).join("");
     }
 
+    function toggleQuickNpc() {
+      state.npc = state.npc === "npc" ? "all" : "npc";
+      document.getElementById("npcFilter").value = state.npc;
+      updateFilterBadge();
+      renderAll();
+    }
+
     function renderLeaderboard() {
-      const total = Object.values(state.votes).reduce((a, b) => a + b, 0);
+      const total = Object.values(state.votes).reduce((a, b) => a + (Number.isFinite(Number(b)) ? Number(b) : 0), 0);
       document.getElementById("totalVotesText").innerText = `目前總票數：${total} 票`;
 
       const statusPill = document.getElementById("voteStatusPill");
@@ -926,11 +1046,10 @@
       const filtered = getFilteredGames();
       const main = document.getElementById("mainContent");
       if (filtered.length === 0) {
-        main.innerHTML = `<div class="empty-state">找不到符合條件的密室主題，試著放寬價格或難度篩選條件吧！</div>`;
+        main.innerHTML = `<div class="empty-state">找不到符合條件的密室主題，試著放寬價格、NPC 或難度篩選條件吧！</div>`;
         return;
       }
 
-      // Group by district in order
       const groups = {};
       filtered.forEach(g => {
         if (!groups[g.district]) groups[g.district] = [];
@@ -967,7 +1086,7 @@
           <div class="card-banner" style="background:${g.visual.bg}">
             <div class="banner-top">
               <span class="pill-glass">${g.distanceKm} km・約 ${g.driveMin} 分</span>
-              <span class="pill-glass">${g.source}</span>
+              ${g.hasNpc ? `<span class="pill-glass pill-npc">🎭 真人NPC</span>` : `<span class="pill-glass">${g.source}</span>`}
             </div>
             <div class="banner-bottom">
               <div>
@@ -983,6 +1102,7 @@
               <span class="rating-tag">${g.rating}</span>
             </div>
             <div class="tag-row">
+              ${g.hasNpc ? `<span class="chip npc">🎭 真人NPC</span>` : ""}
               <span class="chip ${g.difficulty}">${g.difficultyLabel}</span>
               <span class="chip ${g.style === "horror" ? "horror" : ""}">${g.styleLabel}</span>
               <span class="chip">👥 ${g.players}</span>
@@ -1008,7 +1128,6 @@
       renderMain();
     }
 
-    // --- Modal ---
     function openModal(gameId) {
       const g = GAMES.find(x => x.id === gameId);
       if (!g) return;
@@ -1018,6 +1137,7 @@
       document.getElementById("modalTopPills").innerHTML = `
         <span class="pill-glass">📍 台中${g.district}</span>
         <span class="pill-glass">🚗 ${g.distanceKm} km / 約 ${g.driveMin} 分（${g.routeNote}）</span>
+        ${g.hasNpc ? `<span class="pill-glass pill-npc">🎭 真人NPC演繹</span>` : ""}
       `;
       document.getElementById("modalTitle").innerText = g.name;
       document.getElementById("modalStudio").innerText = `${g.studio}・資料來源：${g.source}`;
@@ -1025,6 +1145,7 @@
       document.getElementById("modalDesc").innerText = g.summary;
 
       document.getElementById("modalTags").innerHTML = [
+        g.hasNpc ? `<span class="chip npc">🎭 真人NPC互動</span>` : "",
         `<span class="chip ${g.difficulty}">${g.difficultyLabel}</span>`,
         `<span class="chip ${g.style === "horror" ? "horror" : ""}">${g.styleLabel}</span>`,
         ...g.tags.map(t => `<span class="chip">#${t}</span>`)
@@ -1033,7 +1154,7 @@
       document.getElementById("modalDetails").innerHTML = `
         <div class="detail-item"><span>參考價格</span><strong>${g.priceText}</strong></div>
         <div class="detail-item"><span>建議人數 / 時長</span><strong>${g.players}・${g.duration}</strong></div>
-        <div class="detail-item"><span>玩家評價</span><strong>${g.rating}</strong></div>
+        <div class="detail-item"><span>玩家評價 / 榜單</span><strong>${g.rating}</strong></div>
         <div class="detail-item"><span>場館地址</span><strong>${g.address}</strong></div>
       `;
 
@@ -1068,13 +1189,53 @@
       state.activeGameId = null;
     }
 
-    // --- Event Listeners ---
+    function toggleFilterDrawer() {
+      const drawer = document.getElementById("filterDrawer");
+      const btn = document.getElementById("filterToggleBtn");
+      const isOpen = drawer.classList.toggle("open");
+      btn.classList.toggle("open", isOpen);
+    }
+
+    function updateFilterBadge() {
+      let active = 0;
+      if (state.npc !== "all") active++;
+      if (state.price !== "all") active++;
+      if (state.diff !== "all") active++;
+      if (state.style !== "all") active++;
+      if (state.sort !== "distance") active++;
+      if (state.search) active++;
+      const badge = document.getElementById("filterBadge");
+      const btn = document.getElementById("filterToggleBtn");
+      badge.innerText = active;
+      badge.classList.toggle("show", active > 0);
+      btn.classList.toggle("has-active", active > 0);
+    }
+
+    function resetFilters() {
+      state.district = "all";
+      state.npc = "all";
+      state.price = "all";
+      state.diff = "all";
+      state.style = "all";
+      state.sort = "distance";
+      state.search = "";
+      document.getElementById("npcFilter").value = "all";
+      document.getElementById("priceFilter").value = "all";
+      document.getElementById("diffFilter").value = "all";
+      document.getElementById("styleFilter").value = "all";
+      document.getElementById("sortSelect").value = "distance";
+      document.getElementById("searchInput").value = "";
+      updateFilterBadge();
+      renderAll();
+    }
+
     function setDistrict(d) { state.district = d; renderAll(); }
-    document.getElementById("priceFilter").addEventListener("change", e => { state.price = e.target.value; renderMain(); });
-    document.getElementById("diffFilter").addEventListener("change", e => { state.diff = e.target.value; renderMain(); });
-    document.getElementById("styleFilter").addEventListener("change", e => { state.style = e.target.value; renderMain(); });
-    document.getElementById("sortSelect").addEventListener("change", e => { state.sort = e.target.value; renderMain(); });
-    document.getElementById("searchInput").addEventListener("input", e => { state.search = e.target.value.trim(); renderMain(); });
+    document.getElementById("npcFilter").addEventListener("change", e => { state.npc = e.target.value; updateFilterBadge(); renderAll(); });
+    document.getElementById("priceFilter").addEventListener("change", e => { state.price = e.target.value; updateFilterBadge(); renderMain(); });
+    document.getElementById("diffFilter").addEventListener("change", e => { state.diff = e.target.value; updateFilterBadge(); renderMain(); });
+    document.getElementById("styleFilter").addEventListener("change", e => { state.style = e.target.value; updateFilterBadge(); renderMain(); });
+    document.getElementById("sortSelect").addEventListener("change", e => { state.sort = e.target.value; updateFilterBadge(); renderMain(); });
+    document.getElementById("searchInput").addEventListener("input", e => { state.search = e.target.value.trim(); updateFilterBadge(); renderMain(); });
 
     document.getElementById("modalClose").addEventListener("click", closeModal);
     document.getElementById("modalBackdrop").addEventListener("click", e => {
